@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradingJournal — Options Trading Journal for Schwab & thinkorswim</title>
+    <meta
+      name="description"
+      content="Local-first options trading journal for Schwab and thinkorswim. Imports fills, analyzes every entry and exit on 2m–weekly charts, detects FOMO, grades your rules, and syncs privately to iPhone."
+    />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#">
+          <img src="./icon.png" alt="TradingJournal logo" />
+          <span>TradingJournal</span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#analysis">Analysis & FOMO</a>
+          <a class="hide-sm" href="#security">Privacy</a>
+          <a class="hide-sm" href="#download">Download</a>
+          <a
+            class="btn primary sm"
+            data-download-link
+            data-nav-cta
+            href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.25.exe"
+          >
+            Download
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <span class="pill">
+            <span class="dot" aria-hidden="true"></span>
+            Free Windows App · Schwab & thinkorswim · Encrypted Offline Vault
+          </span>
+          <h1>See the real reason behind every win and loss.</h1>
+          <p class="lead">
+            TradingJournal rebuilds your round-trip trades from Schwab API or CSV statements, analyzes every entry and
+            exit on multi-timeframe charts without hindsight bias, flags FOMO entries, and grades your execution
+            against your own rules.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn primary lg"
+              data-download-link
+              data-label-version
+              href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.25.exe"
+            >
+              Download for Windows
+            </a>
+            <a class="btn lg" href="https://github.com/yframed/TradingJournal-releases/releases/latest" target="_blank" rel="noopener">
+              Release notes ↗
+            </a>
+          </div>
+          <div class="release-meta" id="release-meta-text">
+            Windows 10 / 11 (x64) · User-level installer (no admin required) · Auto-updates built in
+          </div>
+          <div class="sha-row" id="sha-row" hidden>
+            <span>SHA-256</span>
+            <code class="sha-code" id="sha-value"></code>
+            <button type="button" class="link-btn" id="copy-sha">Copy SHA-256</button>
+          </div>
+        </div>
+
+        <aside class="preview-window" aria-label="TradingJournal interface preview">
+          <div class="preview-titlebar">
+            <strong style="color: var(--text)">TradingJournal</strong>
+            <span>· 15m Chart & Rule Review</span>
+            <div class="win-dots" aria-hidden="true">
+              <span>—</span>
+              <span>□</span>
+              <span>✕</span>
+            </div>
+          </div>
+          <div class="preview-kpis">
+            <div class="mini-kpi">
+              <div class="k-lbl">Net P&L</div>
+              <div class="k-val pos mono">+$4,280.40</div>
+              <div class="k-sub">Closed trades</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="k-lbl">Win Rate</div>
+              <div class="k-val mono">68.4%</div>
+              <div class="k-sub">Avg grade A</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="k-lbl">FOMO Entries</div>
+              <div class="k-val pos mono">0</div>
+              <div class="k-sub">Disciplined stretch</div>
+            </div>
+          </div>
+          <div class="preview-trade">
+            <div class="preview-trade-head">
+              <span class="grade-badge">A+</span>
+              <div>
+                <strong>SPY 600C</strong>
+                <span class="badge" style="margin-left: 6px">Long call</span>
+                <span class="badge purple" style="margin-left: 4px">Breakout</span>
+              </div>
+              <strong class="pos mono" style="margin-left: auto">+$640.00</strong>
+            </div>
+            <svg class="preview-chart" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+              <path d="M0 54 C 42 52, 68 55, 110 49 C 145 45, 175 47, 210 35 C 245 22, 285 16, 360 12" stroke="#8b78f0" stroke-width="2" />
+              <path d="M0 54 C 42 52, 68 55, 110 49 C 145 45, 175 47, 210 35 C 245 22, 285 16, 360 12 L 360 76 L 0 76 Z" fill="rgba(139,120,240,0.16)" />
+              <line x1="0" y1="44" x2="360" y2="44" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 4" />
+              <circle cx="195" cy="39" r="4" fill="#22c55e" />
+              <circle cx="318" cy="15" r="4" fill="#8b78f0" />
+            </svg>
+            <ul class="preview-checks">
+              <li><span class="pos">●</span><span>15m Bollinger Bands expanding (+34% above 20-bar low)</span></li>
+              <li><span class="pos">●</span><span>Clean breakout above prior day high with 0 FOMO flags</span></li>
+              <li><span class="pos">●</span><span>Risked 0.8% of account · Captured 82% of the move</span></li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <section class="wrap section" id="features">
+        <div class="section-head">
+          <h2>Built for options & stock traders who care about process</h2>
+          <p>
+            No subscriptions, no uploading brokerage statements to someone else's cloud, and no manual spreadsheet
+            stitching.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card feat-card">
+            <div class="feat-ico" aria-hidden="true">⚡</div>
+            <h3>Schwab API & Instant CSV Imports</h3>
+            <p>
+              Connect your own read-only Schwab Developer app to sync fills and live account balance every 15 minutes,
+              or drop Schwab Transactions, thinkorswim Account Statements, and Cash Balance exports (multi-leg spreads
+              split automatically).
+            </p>
+          </article>
+
+          <article class="card feat-card">
+            <div class="feat-ico" aria-hidden="true">📊</div>
+            <h3>2m to Weekly Chart Analysis</h3>
+            <p>
+              Inspect every trade across 2m, 5m, 15m, 30m, 1H, 4H, daily, and weekly charts with Bollinger Bands, VWAP,
+              key support/resistance zones, and candlestick patterns — strictly judged on closed candles at entry.
+            </p>
+          </article>
+
+          <article class="card feat-card">
+            <div class="feat-ico" aria-hidden="true">🎯</div>
+            <h3>Objective Rule Grading (A+ to F)</h3>
+            <p>
+              Grade every trade fairly with partial credit for near misses. Combine automatic chart, FOMO, R-multiple,
+              and "% of account" rules with your own manual checklist items.
+            </p>
+          </article>
+
+          <article class="card feat-card">
+            <div class="feat-ico" aria-hidden="true">📘</div>
+            <h3>Playbook & Coaching Analysis</h3>
+            <p>
+              Learn how Breakout, Pullback, Reversal, Gap & Go, Earnings, Range, Trend Follow, and Wheel setups fit
+              your rules. Compare recent performance vs. prior weeks with spotlighted Good Trades & Overall Wins.
+            </p>
+          </article>
+
+          <article class="card feat-card">
+            <div class="feat-ico" aria-hidden="true">📱</div>
+            <h3>iPhone Companion over Home Wi-Fi</h3>
+            <p>
+              Review trades, add notes, and browse charts offline on iPhone. Sync happens directly over your local Wi-Fi
+              with end-to-end encryption — never over external servers.
+            </p>
+          </article>
+
+          <article class="card feat-card">
+            <div class="feat-ico" aria-hidden="true">🌐</div>
+            <h3>English & Español</h3>
+            <p>
+              Switch cleanly between English and natural modern Spanish at any time in Settings while keeping tickers,
+              indicators, Eastern Time market clocks, and your personal notes untouched.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="analysis">
+        <div class="section-head">
+          <h2>Stop repeating avoidable entries</h2>
+          <p>
+            Every trade is checked against transparent thresholds you can tune in Settings — so good wins and sloppy wins
+            never look identical.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card feat-card">
+            <h3>FOMO & Chasing Score (0–100)</h3>
+            <p>
+              Flags entries stretched too far from the 5m 20 EMA, late into the average daily range, after long streaks
+              without a pullback, on climax volume bars, straight into resistance, or immediately after a red trade
+              with oversized contracts.
+            </p>
+          </div>
+          <div class="card feat-card">
+            <h3>What Went Well & Timeline</h3>
+            <p>
+              See a step-by-step timeline of your entry, maximum favorable/adverse excursion, broken or rejected levels
+              during the hold, reversal candles you held through, and how much of the available move your exit captured.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section" id="security">
+        <div class="section-head">
+          <h2>Your data stays yours — encrypted on your machine</h2>
+          <p>Privacy and local control are baked into the architecture from day one.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card feat-card">
+            <h3>AES-256-GCM Vault & PIN Lock</h3>
+            <p>
+              All trades, journal notes, cached candles, and API keys are encrypted at rest with a key derived from your
+              4-digit PIN (PBKDF2-SHA256, 600,000 rounds). The key lives strictly in memory and locks automatically on
+              inactivity.
+            </p>
+          </div>
+          <div class="card feat-card">
+            <h3>No Telemetry. Loopback-Only Server.</h3>
+            <p>
+              The app runs locally on <code>127.0.0.1</code> with strict Content-Security-Policy, zero third-party
+              analytics scripts, DNS-rebinding checks, and password-encrypted portable backups.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section" id="download">
+        <div class="card download-box">
+          <div>
+            <span class="pill" id="release-version">Latest Windows Release</span>
+            <h2 style="margin: 12px 0 8px; font-size: 26px">Download TradingJournal</h2>
+            <p class="muted" style="margin: 0 0 18px">
+              Free single-click Windows installer. Installs per user (no admin prompt), keeps all your journal data on
+              updates, and checks GitHub Releases automatically for new versions.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn primary lg"
+                data-download-link
+                data-label-version
+                href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.25.exe"
+              >
+                Download for Windows
+              </a>
+              <a class="btn" href="https://github.com/yframed/TradingJournal-releases/releases" target="_blank" rel="noopener">
+                All releases
+              </a>
+            </div>
+            <h3 style="margin: 22px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted)">
+              What's new in the latest release
+            </h3>
+            <ul class="notes-list" id="release-notes-list">
+              <li>Windows 11 Fluent 2 dark glass & Mica desktop support alongside Electron desktop app.</li>
+              <li>Full English & Spanish language support across charts, analysis, rules, and imports.</li>
+              <li>Schwab API automatic trade & live account balance syncing plus multi-select import cleanup.</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <strong>Windows SmartScreen & File Verification</strong>
+            <p style="margin: 8px 0 10px">
+              Every release is built cleanly on Windows and published with its SHA-256 and SHA-512 checksums in
+              <code>latest.yml</code> so the app verifies every update before installing.
+            </p>
+            <p style="margin: 0">
+              If Windows SmartScreen asks about an unrecognized publisher on first download, click
+              <strong>More info → Run anyway</strong>, or compare the file's SHA-256 hash shown above against the
+              release checksum in PowerShell:
+              <br />
+              <code style="font-size: 12px; color: #cbd5e1">Get-FileHash TradingJournal-Setup-*.exe -Algorithm SHA256</code>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>TradingJournal · Local-first options trading journal</span>
+        <div class="footer-links">
+          <a href="https://github.com/yframed/TradingJournal-releases/releases/latest" target="_blank" rel="noopener">Latest Release</a>
+          <a href="https://github.com/yframed/TradingJournal-releases" target="_blank" rel="noopener">Releases Repository</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
