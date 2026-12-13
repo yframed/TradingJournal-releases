@@ -147,6 +147,34 @@ a { color: inherit; text-decoration: none; }
   color: var(--text);
   background: rgba(255, 255, 255, 0.055);
 }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+  margin: 0 4px;
+}
+.lang-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s var(--ease-expo), background 0.2s var(--ease-expo);
+}
+.lang-btn:hover { color: var(--text); }
+.lang-btn.is-active {
+  color: var(--text);
+  background: rgba(139, 120, 240, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Buttons */
 .btn {

@@ -30,12 +30,16 @@
           <img src="./icon.png" alt="TradingJournal logo" />
           <span>TradingJournal</span>
         </a>
-        <nav class="nav" aria-label="Primary navigation">
-          <a class="hide-sm" href="#workflow">Workflow</a>
-          <a class="hide-sm" href="#features">Features</a>
-          <a class="hide-sm" href="#analysis">Analysis</a>
-          <a class="hide-sm" href="#security">Privacy</a>
-          <a class="btn primary sm" href="#download">Download</a>
+        <nav class="nav" data-i18n-aria="nav.aria" aria-label="Primary navigation">
+          <a class="hide-sm" href="#workflow" data-i18n="nav.workflow">Workflow</a>
+          <a class="hide-sm" href="#features" data-i18n="nav.features">Features</a>
+          <a class="hide-sm" href="#analysis" data-i18n="nav.analysis">Analysis</a>
+          <a class="hide-sm" href="#security" data-i18n="nav.privacy">Privacy</a>
+          <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <a class="btn primary sm" href="#download" data-i18n="nav.download">Download</a>
         </nav>
       </div>
     </header>
@@ -45,10 +49,10 @@
         <div class="hero-copy reveal">
           <span class="pill">
             <span class="dot" aria-hidden="true"></span>
-            Windows &amp; iPhone · Private Offline Vault
+            <span data-i18n="hero.pill">Windows &amp; iPhone · Private Offline Vault</span>
           </span>
-          <h1>See the real reason behind every win and loss.</h1>
-          <p class="lead">
+          <h1 data-i18n="hero.title">See the real reason behind every win and loss.</h1>
+          <p class="lead" data-i18n="hero.lead">
             TradingJournal turns raw fills into structured round-trip trades, inspects every entry and exit across
             multi-timeframe charts without hindsight bias, catches FOMO before it repeats, and grades execution
             against your own rules.
@@ -59,28 +63,28 @@
               data-download-link
               href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.28.exe"
             >
-              <span>Download for Windows</span>
+              <span data-i18n="cta.download">Download for Windows</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 2.5v8.25m0 0L4.75 7.5M8 10.75l3.25-3.25M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
             <a class="btn ghost lg" href="#workflow">
-              <span>Explore workflow</span>
+              <span data-i18n="hero.explore">Explore workflow</span>
             </a>
           </div>
-          <p class="hero-sub">Free desktop app · No account or subscription · Your data never leaves your home network</p>
+          <p class="hero-sub" data-i18n="hero.sub">Free desktop app · No account or subscription · Your data never leaves your home network</p>
         </div>
 
-        <aside class="preview-window spotlight-card reveal" id="preview-panel" style="--delay: 90ms" aria-label="Interactive TradingJournal preview">
+        <aside class="preview-window spotlight-card reveal" id="preview-panel" style="--delay: 90ms" data-i18n-aria="preview.aria" aria-label="Interactive TradingJournal preview">
           <div class="preview-titlebar">
-            <div class="preview-tabs" role="tablist" aria-label="Preview view">
-              <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-preview-mode="chart">
+            <div class="preview-tabs" role="tablist" data-i18n-aria="preview.tablist" aria-label="Preview view">
+              <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-preview-mode="chart" data-i18n="preview.tab.chart">
                 Chart Review
               </button>
-              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-preview-mode="fomo">
+              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-preview-mode="fomo" data-i18n="preview.tab.fomo">
                 FOMO Check
               </button>
-              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-preview-mode="playbook">
+              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-preview-mode="playbook" data-i18n="preview.tab.playbook">
                 Playbook
               </button>
             </div>
@@ -96,17 +100,17 @@
             <div class="preview-view is-active" data-preview-panel="chart">
               <div class="preview-kpis">
                 <div class="mini-kpi">
-                  <div class="k-lbl">Trade P&amp;L</div>
+                  <div class="k-lbl" data-i18n="pv.kpi.pnl">Trade P&amp;L</div>
                   <div class="k-val pos mono" id="pv-pnl">+$640.00</div>
                   <div class="k-sub" id="pv-pnl-sub">+3.1R captured</div>
                 </div>
                 <div class="mini-kpi">
-                  <div class="k-lbl">Rule Grade</div>
+                  <div class="k-lbl" data-i18n="pv.kpi.grade">Rule Grade</div>
                   <div class="k-val mono" id="pv-grade">A+</div>
                   <div class="k-sub" id="pv-grade-sub">All rules met</div>
                 </div>
                 <div class="mini-kpi">
-                  <div class="k-lbl">FOMO Risk</div>
+                  <div class="k-lbl" data-i18n="pv.kpi.fomo">FOMO Risk</div>
                   <div class="k-val pos mono" id="pv-fomo">12 / 100</div>
                   <div class="k-sub" id="pv-fomo-sub">Clean entry</div>
                 </div>
@@ -119,7 +123,7 @@
                     <strong id="pv-symbol">SPY 600C</strong>
                     <span class="badge" id="pv-setup">Breakout</span>
                   </div>
-                  <div class="tf-pills" role="group" aria-label="Chart timeframe">
+                  <div class="tf-pills" role="group" data-i18n-aria="pv.tf.aria" aria-label="Chart timeframe">
                     <button type="button" class="tf-btn" data-tf="5m">5m</button>
                     <button type="button" class="tf-btn is-active" data-tf="15m">15m</button>
                     <button type="button" class="tf-btn" data-tf="1h">1H</button>
@@ -149,9 +153,9 @@
                 </ul>
 
                 <div class="sample-switch">
-                  <span class="muted">Compare sample:</span>
-                  <button type="button" class="chip-btn is-active" data-sample="winner">A+ Breakout</button>
-                  <button type="button" class="chip-btn" data-sample="chased">Sloppy Reversal</button>
+                  <span class="muted" data-i18n="pv.compare">Compare sample:</span>
+                  <button type="button" class="chip-btn is-active" data-sample="winner" data-i18n="pv.sample.winner">A+ Breakout</button>
+                  <button type="button" class="chip-btn" data-sample="chased" data-i18n="pv.sample.chased">Sloppy Reversal</button>
                 </div>
               </div>
             </div>
@@ -160,19 +164,19 @@
             <div class="preview-view" data-preview-panel="fomo" hidden>
               <div class="fomo-head">
                 <div>
-                  <div class="k-lbl">Behavioral Check</div>
+                  <div class="k-lbl" data-i18n="fomo.kicker">Behavioral Check</div>
                   <strong id="fomo-title">Disciplined Pullback Entry</strong>
                 </div>
                 <div class="sample-switch">
-                  <button type="button" class="chip-btn is-active" data-fomo-mode="calm">Disciplined</button>
-                  <button type="button" class="chip-btn" data-fomo-mode="tilt">FOMO Chase</button>
+                  <button type="button" class="chip-btn is-active" data-fomo-mode="calm" data-i18n="fomo.btn.calm">Disciplined</button>
+                  <button type="button" class="chip-btn" data-fomo-mode="tilt" data-i18n="fomo.btn.tilt">FOMO Chase</button>
                 </div>
               </div>
 
               <div class="fomo-meter-card">
                 <div class="fomo-score-row">
                   <span class="mono fomo-num pos" id="fomo-score">14</span>
-                  <span class="muted">/ 100 chasing pressure</span>
+                  <span class="muted" data-i18n="fomo.scale">/ 100 chasing pressure</span>
                   <span class="badge" id="fomo-tag" style="margin-left: auto">Low Risk</span>
                 </div>
                 <div class="fomo-track">
@@ -192,22 +196,22 @@
 
             <!-- Mode 3: Interactive Playbook -->
             <div class="preview-view" data-preview-panel="playbook" hidden>
-              <div class="pb-grid" role="listbox" aria-label="Playbook setups">
+              <div class="pb-grid" role="listbox" data-i18n-aria="pb.aria" aria-label="Playbook setups">
                 <button type="button" class="pb-tile is-active" data-pb="breakout">
-                  <span class="pb-name">Breakout</span>
-                  <span class="pb-stat pos mono">71% win</span>
+                  <span class="pb-name" data-i18n="pb.breakout.name">Breakout</span>
+                  <span class="pb-stat pos mono" data-i18n="pb.breakout.stat">71% win</span>
                 </button>
                 <button type="button" class="pb-tile" data-pb="pullback">
-                  <span class="pb-name">Pullback</span>
-                  <span class="pb-stat pos mono">66% win</span>
+                  <span class="pb-name" data-i18n="pb.pullback.name">Pullback</span>
+                  <span class="pb-stat pos mono" data-i18n="pb.pullback.stat">66% win</span>
                 </button>
                 <button type="button" class="pb-tile" data-pb="reversal">
-                  <span class="pb-name">Reversal</span>
-                  <span class="pb-stat mono">48% win</span>
+                  <span class="pb-name" data-i18n="pb.reversal.name">Reversal</span>
+                  <span class="pb-stat mono" data-i18n="pb.reversal.stat">48% win</span>
                 </button>
                 <button type="button" class="pb-tile" data-pb="range">
-                  <span class="pb-name">Range</span>
-                  <span class="pb-stat pos mono">62% win</span>
+                  <span class="pb-name" data-i18n="pb.range.name">Range</span>
+                  <span class="pb-stat pos mono" data-i18n="pb.range.stat">62% win</span>
                 </button>
               </div>
               <div class="pb-detail">
@@ -220,9 +224,9 @@
                   on closed candles.
                 </p>
                 <div class="pb-metrics">
-                  <div><span>Expectancy</span><strong class="pos mono" id="pb-exp">+1.8R</strong></div>
-                  <div><span>Best Window</span><strong id="pb-win">9:45 – 11:30 ET</strong></div>
-                  <div><span>Common Trap</span><strong id="pb-trap">Chasing bar 4+</strong></div>
+                  <div><span data-i18n="pb.lbl.exp">Expectancy</span><strong class="pos mono" id="pb-exp">+1.8R</strong></div>
+                  <div><span data-i18n="pb.lbl.win">Best Window</span><strong id="pb-win">9:45 – 11:30 ET</strong></div>
+                  <div><span data-i18n="pb.lbl.trap">Common Trap</span><strong id="pb-trap">Chasing bar 4+</strong></div>
                 </div>
               </div>
             </div>
@@ -233,39 +237,39 @@
       <!-- Interactive 4-Step Workflow -->
       <section class="wrap section" id="workflow">
         <div class="section-head reveal">
-          <span class="eyebrow">How it flows</span>
-          <h2>From raw fills to clear analysis in seconds</h2>
-          <p>Click through each stage to see how TradingJournal processes every session automatically.</p>
+          <span class="eyebrow" data-i18n="wf.eyebrow">How it flows</span>
+          <h2 data-i18n="wf.title">From raw fills to clear analysis in seconds</h2>
+          <p data-i18n="wf.sub">Click through each stage to see how TradingJournal processes every session automatically.</p>
         </div>
 
         <div class="workflow-shell card spotlight-card reveal">
-          <div class="workflow-steps" role="tablist" aria-label="Journal workflow steps">
+          <div class="workflow-steps" role="tablist" data-i18n-aria="wf.tablist" aria-label="Journal workflow steps">
             <button type="button" class="wf-step is-active" role="tab" aria-selected="true" data-wf="import">
               <span class="wf-num mono">01</span>
               <div>
-                <strong>Sync or Drop Fills</strong>
-                <span>Schwab API &amp; CSVs</span>
+                <strong data-i18n="wf.s1.title">Sync or Drop Fills</strong>
+                <span data-i18n="wf.s1.sub">Schwab API &amp; CSVs</span>
               </div>
             </button>
             <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="chart">
               <span class="wf-num mono">02</span>
               <div>
-                <strong>Reconstruct Entry Context</strong>
-                <span>Closed-candle truth</span>
+                <strong data-i18n="wf.s2.title">Reconstruct Entry Context</strong>
+                <span data-i18n="wf.s2.sub">Closed-candle truth</span>
               </div>
             </button>
             <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="grade">
               <span class="wf-num mono">03</span>
               <div>
-                <strong>Score FOMO &amp; Grade</strong>
-                <span>Your rules, zero guesswork</span>
+                <strong data-i18n="wf.s3.title">Score FOMO &amp; Grade</strong>
+                <span data-i18n="wf.s3.sub">Your rules, zero guesswork</span>
               </div>
             </button>
             <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="coach">
               <span class="wf-num mono">04</span>
               <div>
-                <strong>Spot What’s Working</strong>
-                <span>Supportive weekly review</span>
+                <strong data-i18n="wf.s4.title">Spot What’s Working</strong>
+                <span data-i18n="wf.s4.sub">Supportive weekly review</span>
               </div>
             </button>
           </div>
@@ -286,7 +290,7 @@
             </div>
             <div class="wf-card-visual" aria-hidden="true" id="wf-visual">
               <div class="wf-stat-box">
-                <span class="k-lbl">Imported &amp; Matched</span>
+                <span class="k-lbl" data-i18n="wf.stat.lbl">Imported &amp; Matched</span>
                 <div class="wf-big pos mono" id="wf-big-stat">100%</div>
                 <p id="wf-sub-stat">Round-trips rebuilt with entry, exits, fees, and hold duration</p>
               </div>
@@ -298,16 +302,16 @@
       <!-- Features Grid -->
       <section class="wrap section" id="features">
         <div class="section-head reveal">
-          <span class="eyebrow">Capabilities</span>
-          <h2>Designed for disciplined stock &amp; options traders</h2>
-          <p>Fast desktop craft, thoughtful feedback, and zero monthly fees or cloud lock-in.</p>
+          <span class="eyebrow" data-i18n="feat.eyebrow">Capabilities</span>
+          <h2 data-i18n="feat.title">Designed for disciplined stock &amp; options traders</h2>
+          <p data-i18n="feat.sub">Fast desktop craft, thoughtful feedback, and zero monthly fees or cloud lock-in.</p>
         </div>
 
         <div class="grid-3">
           <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
             <div class="feat-ico" aria-hidden="true">⚡</div>
-            <h3>Schwab Sync &amp; CSV Imports</h3>
-            <p>
+            <h3 data-i18n="feat.1.title">Schwab Sync &amp; CSV Imports</h3>
+            <p data-i18n="feat.1.body">
               Sync fills and live balance automatically with your read-only Schwab app, or drop brokerage CSVs and
               account statements with multi-leg splitting built in.
             </p>
@@ -315,8 +319,8 @@
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 60ms">
             <div class="feat-ico" aria-hidden="true">📊</div>
-            <h3>2m to Weekly Chart Review</h3>
-            <p>
+            <h3 data-i18n="feat.2.title">2m to Weekly Chart Review</h3>
+            <p data-i18n="feat.2.body">
               Inspect entries and exits across eight timeframes with Bollinger Bands, VWAP, key support/resistance
               levels, and candlestick patterns evaluated strictly at entry time.
             </p>
@@ -324,8 +328,8 @@
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 120ms">
             <div class="feat-ico" aria-hidden="true">🎯</div>
-            <h3>Nuanced Rule Grading (A+ to F)</h3>
-            <p>
+            <h3 data-i18n="feat.3.title">Nuanced Rule Grading (A+ to F)</h3>
+            <p data-i18n="feat.3.body">
               Fair grading with partial credit for near misses — blending automated technical, risk, and FOMO criteria
               with your own personal rule checklist.
             </p>
@@ -333,8 +337,8 @@
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 40ms">
             <div class="feat-ico" aria-hidden="true">📘</div>
-            <h3>Playbook &amp; Weekly Analysis</h3>
-            <p>
+            <h3 data-i18n="feat.4.title">Playbook &amp; Weekly Analysis</h3>
+            <p data-i18n="feat.4.body">
               Track Breakout, Pullback, Reversal, Gap &amp; Go, Earnings, Range, Trend Follow, and Wheel setups while
               highlighting your best trades and streaks.
             </p>
@@ -342,8 +346,8 @@
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 100ms">
             <div class="feat-ico" aria-hidden="true">📱</div>
-            <h3>iPhone Companion via Wi-Fi</h3>
-            <p>
+            <h3 data-i18n="feat.5.title">iPhone Companion via Wi-Fi</h3>
+            <p data-i18n="feat.5.body">
               Add TradingJournal to your iPhone Home Screen to review charts and journal notes anywhere — syncing
               privately over your home Wi-Fi with zero cloud middleman.
             </p>
@@ -351,8 +355,8 @@
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 160ms">
             <div class="feat-ico" aria-hidden="true">🌐</div>
-            <h3>English &amp; Español</h3>
-            <p>
+            <h3 data-i18n="feat.6.title">English &amp; Español</h3>
+            <p data-i18n="feat.6.body">
               Switch cleanly between English and natural modern Spanish whenever you like while keeping tickers,
               Eastern market hours, and personal notes untouched.
             </p>
@@ -363,25 +367,25 @@
       <!-- Analysis & Clarity -->
       <section class="wrap section" id="analysis">
         <div class="section-head reveal">
-          <span class="eyebrow">Analysis &amp; Clarity</span>
-          <h2>Never confuse a lucky win with a repeatable process</h2>
-          <p>
+          <span class="eyebrow" data-i18n="an.eyebrow">Analysis &amp; Clarity</span>
+          <h2 data-i18n="an.title">Never confuse a lucky win with a repeatable process</h2>
+          <p data-i18n="an.sub">
             Clear post-trade diagnostics and encouraging trend analysis show what to lean into and what to polish next.
           </p>
         </div>
 
         <div class="grid-2">
           <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
-            <h3>FOMO &amp; Chasing Diagnostics</h3>
-            <p>
+            <h3 data-i18n="an.1.title">FOMO &amp; Chasing Diagnostics</h3>
+            <p data-i18n="an.1.body">
               Detects entries stretched far past moving averages, late into the daily range, on climax volume spikes,
               straight into major resistance, or sized up right after a loss. Every threshold is yours to customize.
             </p>
           </article>
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 80ms">
-            <h3>Trade Timeline &amp; Exit Capture</h3>
-            <p>
+            <h3 data-i18n="an.2.title">Trade Timeline &amp; Exit Capture</h3>
+            <p data-i18n="an.2.body">
               Follow a clear play-by-play of how the trade unfolded: peak favorable gain, worst drawdown, levels
               reclaimed or rejected while holding, and how efficiently you captured the move.
             </p>
@@ -392,23 +396,23 @@
       <!-- Privacy -->
       <section class="wrap section" id="security">
         <div class="section-head reveal">
-          <span class="eyebrow">Privacy First</span>
-          <h2>Encrypted on your drive. Invisible to everyone else.</h2>
-          <p>Built from scratch so your trading history stays strictly yours.</p>
+          <span class="eyebrow" data-i18n="sec.eyebrow">Privacy First</span>
+          <h2 data-i18n="sec.title">Encrypted on your drive. Invisible to everyone else.</h2>
+          <p data-i18n="sec.sub">Built from scratch so your trading history stays strictly yours.</p>
         </div>
 
         <div class="grid-2">
           <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
-            <h3>PIN-Locked Encrypted Vault</h3>
-            <p>
+            <h3 data-i18n="sec.1.title">PIN-Locked Encrypted Vault</h3>
+            <p data-i18n="sec.1.body">
               All trades, notes, cached price data, and credentials are locked behind strong encryption derived from
               your PIN and protected with automatic inactivity lock.
             </p>
           </article>
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 80ms">
-            <h3>Zero Telemetry or Accounts</h3>
-            <p>
+            <h3 data-i18n="sec.2.title">Zero Telemetry or Accounts</h3>
+            <p data-i18n="sec.2.body">
               No sign-ups, no tracking pixels, and no third-party analytics. Export encrypted portable backups anytime
               and restore cleanly on a new machine.
             </p>
@@ -420,9 +424,9 @@
       <section class="wrap section" id="download">
         <div class="card download-box spotlight-card reveal">
           <div class="dl-left">
-            <span class="eyebrow">Windows Desktop App</span>
-            <h2>Ready to journal with clarity?</h2>
-            <p class="muted dl-lead">
+            <span class="eyebrow" data-i18n="dl.eyebrow">Windows Desktop App</span>
+            <h2 data-i18n="dl.title">Ready to journal with clarity?</h2>
+            <p class="muted dl-lead" data-i18n="dl.lead">
               Free per-user installation with automatic updates and full data preservation whenever new improvements ship.
             </p>
 
@@ -432,7 +436,7 @@
                 data-download-link
                 href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.28.exe"
               >
-                <span>Download for Windows</span>
+                <span data-i18n="cta.download">Download for Windows</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 2.5v8.25m0 0L4.75 7.5M8 10.75l3.25-3.25M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -442,6 +446,7 @@
                 id="zip-download-link"
                 href="https://github.com/yframed/TradingJournal-releases/releases/latest"
                 hidden
+                data-i18n="dl.zip"
               >
                 Portable ZIP
               </a>
@@ -449,28 +454,28 @@
           </div>
 
           <div class="dl-right">
-            <div class="dl-mode-tabs" role="tablist" aria-label="Install method">
-              <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-dl-mode="terminal">
+            <div class="dl-mode-tabs" role="tablist" data-i18n-aria="dl.tablist" aria-label="Install method">
+              <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-dl-mode="terminal" data-i18n="dl.tab.terminal">
                 Smooth Terminal Install
               </button>
-              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-dl-mode="browser">
+              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-dl-mode="browser" data-i18n="dl.tab.browser">
                 Direct Installer Tip
               </button>
             </div>
 
             <div class="callout" data-dl-panel="terminal">
-              <p>
+              <p data-i18n-html="dl.terminal.body">
                 Run this single command in <strong>PowerShell</strong> or <strong>Windows Terminal</strong> to install
                 smoothly without browser download prompts:
               </p>
               <div class="cmd-box">
                 <code id="ps-cmd">irm https://yframed.github.io/TradingJournal-releases/install.ps1 | iex</code>
-                <button type="button" class="copy-pill" id="copy-ps">Copy</button>
+                <button type="button" class="copy-pill" id="copy-ps" data-i18n="dl.copy">Copy</button>
               </div>
             </div>
 
             <div class="callout" data-dl-panel="browser" hidden>
-              <p>
+              <p data-i18n-html="dl.browser.body">
                 Prefer clicking <strong>Download for Windows</strong>? If Windows asks for confirmation before the first
                 launch, simply click <strong>More info → Run anyway</strong> to start the installer.
               </p>
@@ -484,14 +489,14 @@
       <div class="wrap footer-inner">
         <span class="footer-brand">
           <img src="./icon.png" alt="" aria-hidden="true" />
-          TradingJournal · Local-first options &amp; stock journal
+          <span data-i18n="footer.brand">TradingJournal · Local-first options &amp; stock journal</span>
         </span>
         <div class="footer-links">
-          <a href="#workflow">Workflow</a>
-          <a href="#features">Features</a>
-          <a href="#analysis">Analysis</a>
-          <a href="#security">Privacy</a>
-          <a href="#download">Download</a>
+          <a href="#workflow" data-i18n="nav.workflow">Workflow</a>
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#analysis" data-i18n="nav.analysis">Analysis</a>
+          <a href="#security" data-i18n="nav.privacy">Privacy</a>
+          <a href="#download" data-i18n="nav.download">Download</a>
         </div>
       </div>
     </footer>
