@@ -3,16 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TradingJournal — Options Trading Journal for Schwab & thinkorswim</title>
+    <title>TradingJournal — Options &amp; Stock Trading Journal</title>
     <meta
       name="description"
-      content="Local-first options trading journal for Schwab and thinkorswim. Imports fills, analyzes every entry and exit on 2m–weekly charts, detects FOMO, grades your rules, and syncs privately to iPhone."
+      content="Local-first options and stock trading journal. Imports fills from Schwab &amp; thinkorswim, analyzes entries on multi-timeframe charts without hindsight bias, flags FOMO, grades your rules, and syncs privately to iPhone."
     />
     <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
 
     <header class="topbar">
       <div class="wrap topbar-inner">
@@ -21,288 +31,448 @@
           <span>TradingJournal</span>
         </a>
         <nav class="nav" aria-label="Primary navigation">
+          <a class="hide-sm" href="#workflow">Workflow</a>
           <a class="hide-sm" href="#features">Features</a>
-          <a class="hide-sm" href="#analysis">Analysis & FOMO</a>
+          <a class="hide-sm" href="#analysis">Coaching</a>
           <a class="hide-sm" href="#security">Privacy</a>
-          <a class="hide-sm" href="#download">Download</a>
-          <a
-            class="btn primary sm"
-            data-download-link
-            data-nav-cta
-            href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.25.exe"
-          >
-            Download
-          </a>
+          <a class="btn primary sm" href="#download">Download</a>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="wrap hero">
-        <div>
+        <div class="hero-copy reveal">
           <span class="pill">
             <span class="dot" aria-hidden="true"></span>
-            Free Windows App · Schwab & thinkorswim · Encrypted Offline Vault
+            Windows &amp; iPhone · Private Offline Vault
           </span>
-          <h1>See the real reason behind every win and loss.</h1>
+          <h1>See the <em>real reason</em> behind every win and loss.</h1>
           <p class="lead">
-            TradingJournal rebuilds your round-trip trades from Schwab API or CSV statements, analyzes every entry and
-            exit on multi-timeframe charts without hindsight bias, flags FOMO entries, and grades your execution
+            TradingJournal turns raw fills into structured round-trip trades, inspects every entry and exit across
+            multi-timeframe charts without hindsight bias, catches FOMO before it repeats, and grades execution
             against your own rules.
           </p>
           <div class="hero-actions">
             <a
               class="btn primary lg"
               data-download-link
-              data-label-version
               href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.25.exe"
             >
-              Download for Windows
+              <span>Download for Windows</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5v8.25m0 0L4.75 7.5M8 10.75l3.25-3.25M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </a>
-            <a class="btn lg" href="https://github.com/yframed/TradingJournal-releases/releases/latest" target="_blank" rel="noopener">
-              Release notes ↗
+            <a class="btn ghost lg" href="#workflow">
+              <span>Explore workflow</span>
             </a>
           </div>
-          <div class="release-meta" id="release-meta-text">
-            Windows 10 / 11 (x64) · User-level installer (no admin required) · Auto-updates built in
-          </div>
-          <div class="sha-row" id="sha-row" hidden>
-            <span>SHA-256</span>
-            <code class="sha-code" id="sha-value"></code>
-            <button type="button" class="link-btn" id="copy-sha">Copy SHA-256</button>
-          </div>
+          <p class="hero-sub">Free desktop app · No account or subscription · Your data never leaves your home network</p>
         </div>
 
-        <aside class="preview-window" aria-label="TradingJournal interface preview">
+        <aside class="preview-window spotlight-card reveal" id="preview-panel" style="--delay: 90ms" aria-label="Interactive TradingJournal preview">
           <div class="preview-titlebar">
-            <strong style="color: var(--text)">TradingJournal</strong>
-            <span>· 15m Chart & Rule Review</span>
+            <div class="preview-tabs" role="tablist" aria-label="Preview view">
+              <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-preview-mode="chart">
+                Chart Review
+              </button>
+              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-preview-mode="fomo">
+                FOMO Check
+              </button>
+              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-preview-mode="playbook">
+                Playbook
+              </button>
+            </div>
             <div class="win-dots" aria-hidden="true">
-              <span>—</span>
-              <span>□</span>
-              <span>✕</span>
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
           </div>
-          <div class="preview-kpis">
-            <div class="mini-kpi">
-              <div class="k-lbl">Net P&L</div>
-              <div class="k-val pos mono">+$4,280.40</div>
-              <div class="k-sub">Closed trades</div>
-            </div>
-            <div class="mini-kpi">
-              <div class="k-lbl">Win Rate</div>
-              <div class="k-val mono">68.4%</div>
-              <div class="k-sub">Avg grade A</div>
-            </div>
-            <div class="mini-kpi">
-              <div class="k-lbl">FOMO Entries</div>
-              <div class="k-val pos mono">0</div>
-              <div class="k-sub">Disciplined stretch</div>
-            </div>
-          </div>
-          <div class="preview-trade">
-            <div class="preview-trade-head">
-              <span class="grade-badge">A+</span>
-              <div>
-                <strong>SPY 600C</strong>
-                <span class="badge" style="margin-left: 6px">Long call</span>
-                <span class="badge purple" style="margin-left: 4px">Breakout</span>
+
+          <div class="preview-stage">
+            <!-- Mode 1: Interactive Chart Review -->
+            <div class="preview-view is-active" data-preview-panel="chart">
+              <div class="preview-kpis">
+                <div class="mini-kpi">
+                  <div class="k-lbl">Trade P&amp;L</div>
+                  <div class="k-val pos mono" id="pv-pnl">+$640.00</div>
+                  <div class="k-sub" id="pv-pnl-sub">+3.1R captured</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="k-lbl">Rule Grade</div>
+                  <div class="k-val mono" id="pv-grade">A+</div>
+                  <div class="k-sub" id="pv-grade-sub">All rules met</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="k-lbl">FOMO Risk</div>
+                  <div class="k-val pos mono" id="pv-fomo">12 / 100</div>
+                  <div class="k-sub" id="pv-fomo-sub">Clean entry</div>
+                </div>
               </div>
-              <strong class="pos mono" style="margin-left: auto">+$640.00</strong>
+
+              <div class="preview-trade">
+                <div class="preview-trade-head">
+                  <span class="grade-badge" id="pv-badge">A+</span>
+                  <div>
+                    <strong id="pv-symbol">SPY 600C</strong>
+                    <span class="badge" id="pv-setup">Breakout</span>
+                  </div>
+                  <div class="tf-pills" role="group" aria-label="Chart timeframe">
+                    <button type="button" class="tf-btn" data-tf="5m">5m</button>
+                    <button type="button" class="tf-btn is-active" data-tf="15m">15m</button>
+                    <button type="button" class="tf-btn" data-tf="1h">1H</button>
+                  </div>
+                </div>
+
+                <svg class="preview-chart" id="pv-svg" viewBox="0 0 380 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#8b78f0" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#8b78f0" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <line id="pv-level" x1="0" y1="54" x2="380" y2="54" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 4" />
+                  <path id="pv-area" d="M0 74 C 48 70, 82 74, 126 64 C 166 56, 198 58, 232 42 C 268 25, 314 18, 380 14 L 380 96 L 0 96 Z" fill="url(#chartGrad)" />
+                  <path id="pv-line" d="M0 74 C 48 70, 82 74, 126 64 C 166 56, 198 58, 232 42 C 268 25, 314 18, 380 14" stroke="#9d8df4" stroke-width="2.2" stroke-linecap="round" />
+                  <circle id="pv-entry-ring" cx="212" cy="50" r="8" fill="rgba(34,197,94,0.18)" />
+                  <circle id="pv-entry" cx="212" cy="50" r="4" fill="#22c55e" />
+                  <circle id="pv-exit-ring" cx="336" cy="18" r="8" fill="rgba(157,141,244,0.22)" />
+                  <circle id="pv-exit" cx="336" cy="18" r="4" fill="#a799f7" />
+                </svg>
+
+                <ul class="preview-checks" id="pv-checks">
+                  <li><span class="dot-ind pos"></span><span>Closed 15m candle confirmed above prior day high</span></li>
+                  <li><span class="dot-ind pos"></span><span>Bollinger Bands expanding (+34% above 20-bar low)</span></li>
+                  <li><span class="dot-ind pos"></span><span>Captured 82% of the post-entry extension</span></li>
+                </ul>
+
+                <div class="sample-switch">
+                  <span class="muted">Compare sample:</span>
+                  <button type="button" class="chip-btn is-active" data-sample="winner">A+ Breakout</button>
+                  <button type="button" class="chip-btn" data-sample="chased">Sloppy Reversal</button>
+                </div>
+              </div>
             </div>
-            <svg class="preview-chart" viewBox="0 0 360 76" fill="none" aria-hidden="true">
-              <path d="M0 54 C 42 52, 68 55, 110 49 C 145 45, 175 47, 210 35 C 245 22, 285 16, 360 12" stroke="#8b78f0" stroke-width="2" />
-              <path d="M0 54 C 42 52, 68 55, 110 49 C 145 45, 175 47, 210 35 C 245 22, 285 16, 360 12 L 360 76 L 0 76 Z" fill="rgba(139,120,240,0.16)" />
-              <line x1="0" y1="44" x2="360" y2="44" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 4" />
-              <circle cx="195" cy="39" r="4" fill="#22c55e" />
-              <circle cx="318" cy="15" r="4" fill="#8b78f0" />
-            </svg>
-            <ul class="preview-checks">
-              <li><span class="pos">●</span><span>15m Bollinger Bands expanding (+34% above 20-bar low)</span></li>
-              <li><span class="pos">●</span><span>Clean breakout above prior day high with 0 FOMO flags</span></li>
-              <li><span class="pos">●</span><span>Risked 0.8% of account · Captured 82% of the move</span></li>
-            </ul>
+
+            <!-- Mode 2: Interactive FOMO Check -->
+            <div class="preview-view" data-preview-panel="fomo" hidden>
+              <div class="fomo-head">
+                <div>
+                  <div class="k-lbl">Behavioral Check</div>
+                  <strong id="fomo-title">Disciplined Pullback Entry</strong>
+                </div>
+                <div class="sample-switch">
+                  <button type="button" class="chip-btn is-active" data-fomo-mode="calm">Disciplined</button>
+                  <button type="button" class="chip-btn" data-fomo-mode="tilt">FOMO Chase</button>
+                </div>
+              </div>
+
+              <div class="fomo-meter-card">
+                <div class="fomo-score-row">
+                  <span class="mono fomo-num pos" id="fomo-score">14</span>
+                  <span class="muted">/ 100 chasing pressure</span>
+                  <span class="badge" id="fomo-tag" style="margin-left: auto">Low Risk</span>
+                </div>
+                <div class="fomo-track">
+                  <div class="fomo-fill" id="fomo-bar" style="width: 14%"></div>
+                </div>
+                <p class="fomo-note" id="fomo-note">
+                  Entered within 0.4 ATR of the 5m 20 EMA after a 2-bar rest, risking normal size.
+                </p>
+              </div>
+
+              <ul class="preview-checks" id="fomo-checks">
+                <li><span class="dot-ind pos"></span><span>Distance from 5m 20 EMA: normal (+0.4 ATR)</span></li>
+                <li><span class="dot-ind pos"></span><span>No climax volume exhaustion spike at entry</span></li>
+                <li><span class="dot-ind pos"></span><span>Position size matched your baseline risk</span></li>
+              </ul>
+            </div>
+
+            <!-- Mode 3: Interactive Playbook -->
+            <div class="preview-view" data-preview-panel="playbook" hidden>
+              <div class="pb-grid" role="listbox" aria-label="Playbook setups">
+                <button type="button" class="pb-tile is-active" data-pb="breakout">
+                  <span class="pb-name">Breakout</span>
+                  <span class="pb-stat pos mono">71% win</span>
+                </button>
+                <button type="button" class="pb-tile" data-pb="pullback">
+                  <span class="pb-name">Pullback</span>
+                  <span class="pb-stat pos mono">66% win</span>
+                </button>
+                <button type="button" class="pb-tile" data-pb="reversal">
+                  <span class="pb-name">Reversal</span>
+                  <span class="pb-stat mono">48% win</span>
+                </button>
+                <button type="button" class="pb-tile" data-pb="range">
+                  <span class="pb-name">Range</span>
+                  <span class="pb-stat pos mono">62% win</span>
+                </button>
+              </div>
+              <div class="pb-detail">
+                <div class="pb-detail-head">
+                  <strong id="pb-title">Breakout Setup</strong>
+                  <span class="badge purple" id="pb-grade">Avg Grade A</span>
+                </div>
+                <p id="pb-desc">
+                  Price pushes cleanly through a well-tested high or low with rising volume and holds above the level
+                  on closed candles.
+                </p>
+                <div class="pb-metrics">
+                  <div><span>Expectancy</span><strong class="pos mono" id="pb-exp">+1.8R</strong></div>
+                  <div><span>Best Window</span><strong id="pb-win">9:45 – 11:30 ET</strong></div>
+                  <div><span>Common Trap</span><strong id="pb-trap">Chasing bar 4+</strong></div>
+                </div>
+              </div>
+            </div>
           </div>
         </aside>
       </section>
 
+      <!-- Interactive 4-Step Workflow -->
+      <section class="wrap section" id="workflow">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it flows</span>
+          <h2>From raw fills to clear coaching in seconds</h2>
+          <p>Click through each stage to see how TradingJournal processes every session automatically.</p>
+        </div>
+
+        <div class="workflow-shell card spotlight-card reveal">
+          <div class="workflow-steps" role="tablist" aria-label="Journal workflow steps">
+            <button type="button" class="wf-step is-active" role="tab" aria-selected="true" data-wf="import">
+              <span class="wf-num mono">01</span>
+              <div>
+                <strong>Sync or Drop Fills</strong>
+                <span>Schwab API &amp; CSVs</span>
+              </div>
+            </button>
+            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="chart">
+              <span class="wf-num mono">02</span>
+              <div>
+                <strong>Reconstruct Entry Context</strong>
+                <span>Closed-candle truth</span>
+              </div>
+            </button>
+            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="grade">
+              <span class="wf-num mono">03</span>
+              <div>
+                <strong>Score FOMO &amp; Grade</strong>
+                <span>Your rules, zero guesswork</span>
+              </div>
+            </button>
+            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="coach">
+              <span class="wf-num mono">04</span>
+              <div>
+                <strong>Spot What’s Working</strong>
+                <span>Supportive weekly review</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="workflow-detail" id="wf-detail">
+            <div class="wf-copy">
+              <span class="badge purple" id="wf-pill">Automatic Import</span>
+              <h3 id="wf-heading">Pull fills straight from Schwab or drop statement exports</h3>
+              <p id="wf-body">
+                Multi-leg spreads, rolled contracts, and partial scale-outs are matched into clean round-trip trades
+                automatically — along with live account balance tracking.
+              </p>
+              <ul class="wf-list" id="wf-bullets">
+                <li>Supports Schwab Developer sync, Transactions CSV, and thinkorswim statements</li>
+                <li>Splits verticals, condors, and multi-leg fills cleanly into individual legs</li>
+                <li>Preserves every historical trade even when you import fresh weeks</li>
+              </ul>
+            </div>
+            <div class="wf-card-visual" aria-hidden="true" id="wf-visual">
+              <div class="wf-stat-box">
+                <span class="k-lbl">Imported &amp; Matched</span>
+                <div class="wf-big pos mono" id="wf-big-stat">100%</div>
+                <p id="wf-sub-stat">Round-trips rebuilt with entry, exits, fees, and hold duration</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
       <section class="wrap section" id="features">
-        <div class="section-head">
-          <h2>Built for options & stock traders who care about process</h2>
-          <p>
-            No subscriptions, no uploading brokerage statements to someone else's cloud, and no manual spreadsheet
-            stitching.
-          </p>
+        <div class="section-head reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Designed for disciplined stock &amp; options traders</h2>
+          <p>Fast desktop craft, thoughtful feedback, and zero monthly fees or cloud lock-in.</p>
         </div>
 
         <div class="grid-3">
-          <article class="card feat-card">
+          <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
             <div class="feat-ico" aria-hidden="true">⚡</div>
-            <h3>Schwab API & Instant CSV Imports</h3>
+            <h3>Schwab Sync &amp; CSV Imports</h3>
             <p>
-              Connect your own read-only Schwab Developer app to sync fills and live account balance every 15 minutes,
-              or drop Schwab Transactions, thinkorswim Account Statements, and Cash Balance exports (multi-leg spreads
-              split automatically).
+              Sync fills and live balance automatically with your read-only Schwab app, or drop brokerage CSVs and
+              account statements with multi-leg splitting built in.
             </p>
           </article>
 
-          <article class="card feat-card">
+          <article class="card feat-card spotlight-card reveal" style="--delay: 60ms">
             <div class="feat-ico" aria-hidden="true">📊</div>
-            <h3>2m to Weekly Chart Analysis</h3>
+            <h3>2m to Weekly Chart Review</h3>
             <p>
-              Inspect every trade across 2m, 5m, 15m, 30m, 1H, 4H, daily, and weekly charts with Bollinger Bands, VWAP,
-              key support/resistance zones, and candlestick patterns — strictly judged on closed candles at entry.
+              Inspect entries and exits across eight timeframes with Bollinger Bands, VWAP, key support/resistance
+              levels, and candlestick patterns evaluated strictly at entry time.
             </p>
           </article>
 
-          <article class="card feat-card">
+          <article class="card feat-card spotlight-card reveal" style="--delay: 120ms">
             <div class="feat-ico" aria-hidden="true">🎯</div>
-            <h3>Objective Rule Grading (A+ to F)</h3>
+            <h3>Nuanced Rule Grading (A+ to F)</h3>
             <p>
-              Grade every trade fairly with partial credit for near misses. Combine automatic chart, FOMO, R-multiple,
-              and "% of account" rules with your own manual checklist items.
+              Fair grading with partial credit for near misses — blending automated technical, risk, and FOMO criteria
+              with your own personal rule checklist.
             </p>
           </article>
 
-          <article class="card feat-card">
+          <article class="card feat-card spotlight-card reveal" style="--delay: 40ms">
             <div class="feat-ico" aria-hidden="true">📘</div>
-            <h3>Playbook & Coaching Analysis</h3>
+            <h3>Playbook &amp; Weekly Coaching</h3>
             <p>
-              Learn how Breakout, Pullback, Reversal, Gap & Go, Earnings, Range, Trend Follow, and Wheel setups fit
-              your rules. Compare recent performance vs. prior weeks with spotlighted Good Trades & Overall Wins.
+              Track Breakout, Pullback, Reversal, Gap &amp; Go, Earnings, Range, Trend Follow, and Wheel setups while
+              highlighting your best trades and streaks.
             </p>
           </article>
 
-          <article class="card feat-card">
+          <article class="card feat-card spotlight-card reveal" style="--delay: 100ms">
             <div class="feat-ico" aria-hidden="true">📱</div>
-            <h3>iPhone Companion over Home Wi-Fi</h3>
+            <h3>iPhone Companion via Wi-Fi</h3>
             <p>
-              Review trades, add notes, and browse charts offline on iPhone. Sync happens directly over your local Wi-Fi
-              with end-to-end encryption — never over external servers.
+              Add TradingJournal to your iPhone Home Screen to review charts and journal notes anywhere — syncing
+              privately over your home Wi-Fi with zero cloud middleman.
             </p>
           </article>
 
-          <article class="card feat-card">
+          <article class="card feat-card spotlight-card reveal" style="--delay: 160ms">
             <div class="feat-ico" aria-hidden="true">🌐</div>
-            <h3>English & Español</h3>
+            <h3>English &amp; Español</h3>
             <p>
-              Switch cleanly between English and natural modern Spanish at any time in Settings while keeping tickers,
-              indicators, Eastern Time market clocks, and your personal notes untouched.
+              Switch cleanly between English and natural modern Spanish whenever you like while keeping tickers,
+              Eastern market hours, and personal notes untouched.
             </p>
           </article>
         </div>
       </section>
 
+      <!-- Coaching & Analysis -->
       <section class="wrap section" id="analysis">
-        <div class="section-head">
-          <h2>Stop repeating avoidable entries</h2>
+        <div class="section-head reveal">
+          <span class="eyebrow">Coaching &amp; Clarity</span>
+          <h2>Never confuse a lucky win with a repeatable process</h2>
           <p>
-            Every trade is checked against transparent thresholds you can tune in Settings — so good wins and sloppy wins
-            never look identical.
+            Clear post-trade diagnostics and encouraging trend coaching show what to lean into and what to polish next.
           </p>
         </div>
+
         <div class="grid-2">
-          <div class="card feat-card">
-            <h3>FOMO & Chasing Score (0–100)</h3>
+          <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
+            <h3>FOMO &amp; Chasing Diagnostics</h3>
             <p>
-              Flags entries stretched too far from the 5m 20 EMA, late into the average daily range, after long streaks
-              without a pullback, on climax volume bars, straight into resistance, or immediately after a red trade
-              with oversized contracts.
+              Detects entries stretched far past moving averages, late into the daily range, on climax volume spikes,
+              straight into major resistance, or sized up right after a loss. Every threshold is yours to customize.
             </p>
-          </div>
-          <div class="card feat-card">
-            <h3>What Went Well & Timeline</h3>
+          </article>
+
+          <article class="card feat-card spotlight-card reveal" style="--delay: 80ms">
+            <h3>Trade Timeline &amp; Exit Capture</h3>
             <p>
-              See a step-by-step timeline of your entry, maximum favorable/adverse excursion, broken or rejected levels
-              during the hold, reversal candles you held through, and how much of the available move your exit captured.
+              Follow a clear play-by-play of how the trade unfolded: peak favorable gain, worst drawdown, levels
+              reclaimed or rejected while holding, and how efficiently you captured the move.
             </p>
-          </div>
+          </article>
         </div>
       </section>
 
+      <!-- Privacy -->
       <section class="wrap section" id="security">
-        <div class="section-head">
-          <h2>Your data stays yours — encrypted on your machine</h2>
-          <p>Privacy and local control are baked into the architecture from day one.</p>
+        <div class="section-head reveal">
+          <span class="eyebrow">Privacy First</span>
+          <h2>Encrypted on your drive. Invisible to everyone else.</h2>
+          <p>Built from scratch so your trading history stays strictly yours.</p>
         </div>
+
         <div class="grid-2">
-          <div class="card feat-card">
-            <h3>AES-256-GCM Vault & PIN Lock</h3>
+          <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
+            <h3>PIN-Locked Encrypted Vault</h3>
             <p>
-              All trades, journal notes, cached candles, and API keys are encrypted at rest with a key derived from your
-              4-digit PIN (PBKDF2-SHA256, 600,000 rounds). The key lives strictly in memory and locks automatically on
-              inactivity.
+              All trades, notes, cached price data, and credentials are locked behind strong encryption derived from
+              your PIN and protected with automatic inactivity lock.
             </p>
-          </div>
-          <div class="card feat-card">
-            <h3>No Telemetry. Loopback-Only Server.</h3>
+          </article>
+
+          <article class="card feat-card spotlight-card reveal" style="--delay: 80ms">
+            <h3>Zero Telemetry or Accounts</h3>
             <p>
-              The app runs locally on <code>127.0.0.1</code> with strict Content-Security-Policy, zero third-party
-              analytics scripts, DNS-rebinding checks, and password-encrypted portable backups.
+              No sign-ups, no tracking pixels, and no third-party analytics. Export encrypted portable backups anytime
+              and restore cleanly on a new machine.
             </p>
-          </div>
+          </article>
         </div>
       </section>
 
+      <!-- Clean, Interactive Download Card -->
       <section class="wrap section" id="download">
-        <div class="card download-box">
-          <div>
-            <span class="pill" id="release-version">Latest Windows Release</span>
-            <h2 style="margin: 12px 0 8px; font-size: 26px">Download TradingJournal</h2>
-            <p class="muted" style="margin: 0 0 18px">
-              Free single-click Windows installer. Installs per user (no admin prompt), keeps all your journal data on
-              updates, and checks GitHub Releases automatically for new versions.
+        <div class="card download-box spotlight-card reveal">
+          <div class="dl-left">
+            <span class="eyebrow">Windows Desktop App</span>
+            <h2>Ready to journal with clarity?</h2>
+            <p class="muted dl-lead">
+              Free per-user installation with automatic updates and full data preservation whenever new improvements ship.
             </p>
+
             <div class="hero-actions">
               <a
                 class="btn primary lg"
                 data-download-link
-                data-label-version
                 href="https://github.com/yframed/TradingJournal-releases/releases/latest/download/TradingJournal-Setup-1.1.25.exe"
               >
-                Download for Windows
+                <span>Download for Windows</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5v8.25m0 0L4.75 7.5M8 10.75l3.25-3.25M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
               </a>
-              <a class="btn" id="zip-download-link" href="https://github.com/yframed/TradingJournal-releases/releases/latest" hidden>
+              <a
+                class="btn ghost lg"
+                id="zip-download-link"
+                href="https://github.com/yframed/TradingJournal-releases/releases/latest"
+                hidden
+              >
                 Portable ZIP
               </a>
-              <a class="btn" href="https://github.com/yframed/TradingJournal-releases/releases" target="_blank" rel="noopener">
-                All releases
-              </a>
             </div>
-            <h3 style="margin: 22px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted)">
-              What's new in the latest release
-            </h3>
-            <ul class="notes-list" id="release-notes-list">
-              <li>Windows 11 Fluent 2 dark glass & Mica desktop support alongside Electron desktop app.</li>
-              <li>Full English & Spanish language support across charts, analysis, rules, and imports.</li>
-              <li>Schwab API automatic trade & live account balance syncing plus multi-select import cleanup.</li>
-            </ul>
           </div>
 
-          <div style="display: grid; gap: 12px;">
-            <div class="callout">
-              <strong>Smooth Terminal Install (No Browser SmartScreen Prompt)</strong>
-              <p style="margin: 6px 0 0">
-                Paste into <strong>PowerShell</strong> or Windows Terminal to download directly from GitHub Releases,
-                verify the exact SHA-256 hash, and install for your user:
+          <div class="dl-right">
+            <div class="dl-mode-tabs" role="tablist" aria-label="Install method">
+              <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-dl-mode="terminal">
+                Smooth Terminal Install
+              </button>
+              <button type="button" class="tab-pill" role="tab" aria-selected="false" data-dl-mode="browser">
+                Direct Installer Tip
+              </button>
+            </div>
+
+            <div class="callout" data-dl-panel="terminal">
+              <p>
+                Run this single command in <strong>PowerShell</strong> or <strong>Windows Terminal</strong> to install
+                smoothly without browser download prompts:
               </p>
               <div class="cmd-box">
                 <code id="ps-cmd">irm https://yframed.github.io/TradingJournal-releases/install.ps1 | iex</code>
-                <button type="button" class="link-btn" id="copy-ps">Copy</button>
-              </div>
-              <div style="margin-top: 6px; font-size: 12px; color: var(--muted)">
-                <a class="link-btn" href="./install.ps1" target="_blank" rel="noopener">Inspect install.ps1 ↗</a>
+                <button type="button" class="copy-pill" id="copy-ps">Copy</button>
               </div>
             </div>
 
-            <div class="callout">
-              <strong>Browser Download & File Verification</strong>
-              <p style="margin: 8px 0 0">
-                If downloading the <code>.exe</code> directly through Chrome or Edge, Windows SmartScreen may ask before
-                first launch because the installer is community-built without a paid publisher certificate. Click
-                <strong>More info → Run anyway</strong>, or verify the SHA-256 checksum shown above in PowerShell:
-                <br />
-                <code style="font-size: 12px; color: #cbd5e1">Get-FileHash TradingJournal-Setup-*.exe -Algorithm SHA256</code>
+            <div class="callout" data-dl-panel="browser" hidden>
+              <p>
+                Prefer clicking <strong>Download for Windows</strong>? If Windows asks for confirmation before the first
+                launch, simply click <strong>More info → Run anyway</strong> to start the installer.
               </p>
             </div>
           </div>
@@ -312,10 +482,16 @@
 
     <footer class="footer">
       <div class="wrap footer-inner">
-        <span>TradingJournal · Local-first options trading journal</span>
+        <span class="footer-brand">
+          <img src="./icon.png" alt="" aria-hidden="true" />
+          TradingJournal · Local-first options &amp; stock journal
+        </span>
         <div class="footer-links">
-          <a href="https://github.com/yframed/TradingJournal-releases/releases/latest" target="_blank" rel="noopener">Latest Release</a>
-          <a href="https://github.com/yframed/TradingJournal-releases" target="_blank" rel="noopener">Releases Repository</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#features">Features</a>
+          <a href="#analysis">Coaching</a>
+          <a href="#security">Privacy</a>
+          <a href="#download">Download</a>
         </div>
       </div>
     </footer>
