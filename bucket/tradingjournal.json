@@ -1,10 +1,10 @@
 {
-  "version": "1.1.26",
+  "version": "1.1.27",
   "description": "Options trading journal for Schwab & thinkorswim with automated analysis and encrypted local storage.",
   "homepage": "https://yframed.github.io/TradingJournal-releases/",
   "license": "Proprietary",
-  "url": "https://github.com/yframed/TradingJournal-releases/releases/download/v1.1.26/TradingJournal-1.1.26-x64.zip",
-  "hash": "b39d6514098e2a4d245a45cb2a28006a8d85fea9aec21750869f87c8ad3359f1",
+  "url": "https://github.com/yframed/TradingJournal-releases/releases/download/v1.1.27/TradingJournal-1.1.27-x64.zip",
+  "hash": "ca979cf24c86ba4f6745e3639362c51c1eb6c3d4cc49517a32b23b79e3f80091",
   "shortcuts": [
     [
       "TradingJournal.exe",
