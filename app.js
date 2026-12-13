@@ -30,16 +30,16 @@ function setDownloadTarget(url, version) {
   for (const el of document.querySelectorAll('[data-download-link]')) {
     el.setAttribute('href', url);
     if (el.hasAttribute('data-label-version')) {
-      el.textContent = `Download v${version} for Windows`;
+      el.textContent = `Download v${version} Installer (.exe)`;
     } else if (el.hasAttribute('data-nav-cta')) {
       el.textContent = `Download v${version}`;
     }
   }
 }
 
-function initCopySha() {
-  const btn = document.getElementById('copy-sha');
-  const code = document.getElementById('sha-value');
+function wireCopyButton(btnId, targetId, resetLabel) {
+  const btn = document.getElementById(btnId);
+  const code = document.getElementById(targetId);
   if (!btn || !code) return;
   btn.addEventListener('click', async () => {
     const val = code.dataset.full || code.textContent || '';
@@ -48,7 +48,7 @@ function initCopySha() {
       await navigator.clipboard.writeText(val);
       btn.textContent = 'Copied';
       setTimeout(() => {
-        btn.textContent = 'Copy SHA-256';
+        btn.textContent = resetLabel;
       }, 1800);
     } catch {}
   });
@@ -61,13 +61,22 @@ async function hydrateLatestRelease() {
     if (!res.ok) return;
     const rel = await res.json();
     const version = String(rel.tag_name || FALLBACK_VERSION).replace(/^v/, '');
-    const exe = (rel.assets || []).find((a) => /^TradingJournal-Setup-.*\.exe$/i.test(a.name));
+    const assets = rel.assets || [];
+    const exe = assets.find((a) => /^TradingJournal-Setup-.*\.exe$/i.test(a.name));
+    const zip = assets.find((a) => /^TradingJournal-.*\.zip$/i.test(a.name));
     const dlUrl = exe?.browser_download_url || LATEST_PAGE;
 
     setDownloadTarget(dlUrl, version);
 
+    const zipBtn = document.getElementById('zip-download-link');
+    if (zipBtn && zip?.browser_download_url) {
+      zipBtn.setAttribute('href', zip.browser_download_url);
+      zipBtn.textContent = `Portable ZIP (${fmtSize(zip.size)})`;
+      zipBtn.hidden = false;
+    }
+
     const verEl = document.getElementById('release-version');
-    if (verEl) verEl.textContent = `v${version}`;
+    if (verEl) verEl.textContent = `Latest Windows Release · v${version}`;
 
     const metaParts = [
       `v${version}`,
@@ -103,5 +112,6 @@ async function hydrateLatestRelease() {
   }
 }
 
-initCopySha();
+wireCopyButton('copy-sha', 'sha-value', 'Copy SHA-256');
+wireCopyButton('copy-ps', 'ps-cmd', 'Copy');
 void hydrateLatestRelease();
