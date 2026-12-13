@@ -320,7 +320,7 @@ const WORKFLOW_DATA = {
     statSub: 'Live FOMO pressure score calibrated to your personal risk rules',
   },
   coach: {
-    pill: 'Actionable Coaching',
+    pill: 'Actionable Analysis',
     heading: 'See what is actually improving week over week',
     body: 'Compare recent performance against prior weeks with spotlighted Good Trades, Overall Wins, and calm suggestions — without noisy red alarm banners.',
     bullets: [
@@ -473,7 +473,27 @@ function wireSpotlightAndReveal() {
   }
 }
 
+function wireExpandableCards() {
+  document.querySelectorAll('.expandable-card').forEach((card) => {
+    const toggle = () => {
+      const next = !card.classList.contains('is-expanded');
+      card.classList.toggle('is-expanded', next);
+      card.setAttribute('aria-expanded', String(next));
+      const glimpse = card.querySelector('.card-glimpse');
+      if (glimpse) glimpse.setAttribute('aria-hidden', String(!next));
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+}
+
 wireTabs();
 wireCopyButton();
+wireExpandableCards();
 wireSpotlightAndReveal();
 void hydrateDownloadLinks();
