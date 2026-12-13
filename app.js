@@ -473,27 +473,7 @@ function wireSpotlightAndReveal() {
   }
 }
 
-function wireExpandableCards() {
-  document.querySelectorAll('.expandable-card').forEach((card) => {
-    const toggle = () => {
-      const next = !card.classList.contains('is-expanded');
-      card.classList.toggle('is-expanded', next);
-      card.setAttribute('aria-expanded', String(next));
-      const glimpse = card.querySelector('.card-glimpse');
-      if (glimpse) glimpse.setAttribute('aria-hidden', String(!next));
-    };
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggle();
-      }
-    });
-  });
-}
-
 wireTabs();
 wireCopyButton();
-wireExpandableCards();
 wireSpotlightAndReveal();
 void hydrateDownloadLinks();
