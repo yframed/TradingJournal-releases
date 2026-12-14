@@ -8,6 +8,8 @@
       name="description"
       content="Local-first options and stock trading journal. Imports fills from Schwab &amp; thinkorswim, analyzes entries on multi-timeframe charts without hindsight bias, flags FOMO, grades your rules, and syncs privately to iPhone."
     />
+    <meta name="site-lock" content="bb0911b71162e25eefefab6dd4c8bc063f06a90ab82e57e39b94757c593a2303" />
+    <meta name="robots" content="noindex" />
     <link rel="icon" type="image/png" href="./icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +18,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      /* The whole site is locked behind a password until it was entered once on this browser (set before first paint). */
+      (function () {
+        var h = (document.querySelector('meta[name="site-lock"]') || {}).content;
+        try {
+          if (h && localStorage.getItem('tj-site-pass') === h) return;
+        } catch (e) {}
+        if (h) document.documentElement.setAttribute('data-locked', '');
+      })();
+    </script>
     <script>
       /* Phones and tablets get the iPhone instructions instead of the Windows download (set before first paint). */
       (function () {
@@ -27,6 +39,17 @@
     </script>
   </head>
   <body>
+    <div class="site-lock" id="site-lock" role="dialog" aria-modal="true" aria-labelledby="site-lock-title">
+      <form class="site-lock-card" id="site-lock-form" autocomplete="off" novalidate>
+        <img src="./icon.png" alt="" width="48" height="48" />
+        <h1 id="site-lock-title" data-i18n="lock.title">TradingJournal</h1>
+        <p data-i18n="lock.sub">This site is private. Enter the password to continue.</p>
+        <label class="sr-only" for="site-lock-input" data-i18n="lock.label">Password</label>
+        <input id="site-lock-input" type="password" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="site-lock-msg" />
+        <button class="btn primary" type="submit" data-i18n="lock.submit">Unlock</button>
+        <p class="gate-msg" id="site-lock-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
     <div class="bg-glow" aria-hidden="true">
       <span class="orb orb-1"></span>
@@ -320,109 +343,89 @@
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="shots.eyebrow">See it in action</span>
           <h2 data-i18n="shots.title">The real app, with sample data</h2>
-          <p data-i18n="shots.sub">Every picture below is a screenshot of TradingJournal itself, made from the made-up sample journal that ships with the app. Click one to enlarge it.</p>
+          <p data-i18n="shots.sub">Close-ups of the real app, made with made-up sample data. Click one to enlarge it.</p>
         </div>
         <div class="shots-grid">
-          <figure class="shot shot-wide reveal" style="--delay: 0ms">
+          <figure class="shot reveal" style="--delay: 0ms">
             <button type="button" class="shot-open" data-shot="dashboard" aria-haspopup="dialog">
-              <img src="./screens/dashboard.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard.alt" alt="TradingJournal dashboard in dark mode: account balance, net P&L, win rate, profit factor and expectancy tiles above a cumulative P&L chart." />
+              <img src="./screens/dashboard.webp" width="858" height="535" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard.alt" alt="Dashboard tiles showing account balance, net P&L, win rate, average grade and FOMO entries." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
-              <strong data-i18n="shot.dashboard.t">Dashboard</strong>
-              <span data-i18n="shot.dashboard.c">Your P&L, win rate, profit factor and grade mix at a glance, for any date range.</span>
+              <strong data-i18n="shot.dashboard.t">Your numbers</strong>
+              <span data-i18n="shot.dashboard.c">P&L, win rate and grades at a glance.</span>
             </figcaption>
           </figure>
           <figure class="shot reveal" style="--delay: 40ms">
             <button type="button" class="shot-open" data-shot="trade-analysis" aria-haspopup="dialog">
-              <img src="./screens/trade-analysis.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.trade-analysis.alt" alt="A trade open in the side panel with its candlestick chart, entry and exit markers, FOMO check and rule grade." />
+              <img src="./screens/trade-analysis.webp" width="1345" height="840" loading="lazy" decoding="async" data-i18n-alt="shot.trade-analysis.alt" alt="A candlestick chart with entry and exit markers and a verdict reading no lateralization, bands open, at lower band and no FOMO." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
-              <strong data-i18n="shot.trade-analysis.t">Trade analysis</strong>
-              <span data-i18n="shot.trade-analysis.c">Entry and exit on the chart, a FOMO check and a grade against your own rules.</span>
+              <strong data-i18n="shot.trade-analysis.t">Every trade, graded</strong>
+              <span data-i18n="shot.trade-analysis.c">Entry, exit and a FOMO check on the chart.</span>
             </figcaption>
           </figure>
           <figure class="shot reveal" style="--delay: 80ms">
             <button type="button" class="shot-open" data-shot="calendar" aria-haspopup="dialog">
-              <img src="./screens/calendar.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.calendar.alt" alt="Monthly calendar where each trading day is shaded green or red by its profit or loss." />
+              <img src="./screens/calendar.webp" width="1117" height="699" loading="lazy" decoding="async" data-i18n-alt="shot.calendar.alt" alt="A calendar where each trading day is shaded green or red with its profit or loss." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
               <strong data-i18n="shot.calendar.t">Calendar</strong>
-              <span data-i18n="shot.calendar.c">Every trading day as a heat map. Open a day to see its trades.</span>
+              <span data-i18n="shot.calendar.c">Every day shaded green or red.</span>
             </figcaption>
           </figure>
           <figure class="shot reveal" style="--delay: 120ms">
-            <button type="button" class="shot-open" data-shot="playbook" aria-haspopup="dialog">
-              <img src="./screens/playbook.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.playbook.alt" alt="Playbook page with one card per trading setup showing its win rate and profit." />
+            <button type="button" class="shot-open" data-shot="analysis" aria-haspopup="dialog">
+              <img src="./screens/analysis.webp" width="1200" height="750" loading="lazy" decoding="async" data-i18n-alt="shot.analysis.alt" alt="A short weekly summary with realized profit, win rate and rule score compared with the period before." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
-              <strong data-i18n="shot.playbook.t">Playbook</strong>
-              <span data-i18n="shot.playbook.c">See which setups pay and which ones quietly cost you.</span>
+              <strong data-i18n="shot.analysis.t">Weekly review</strong>
+              <span data-i18n="shot.analysis.c">What is working and what to fix.</span>
             </figcaption>
           </figure>
           <figure class="shot reveal" style="--delay: 160ms">
-            <button type="button" class="shot-open" data-shot="rules" aria-haspopup="dialog">
-              <img src="./screens/rules.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.rules.alt" alt="Rules and grading page listing each rule with its weight and the grade scale." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.rules.t">Rules & grading</strong>
-              <span data-i18n="shot.rules.c">Weights, partial credit and manual checks, all under your control.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot reveal" style="--delay: 200ms">
-            <button type="button" class="shot-open" data-shot="analysis" aria-haspopup="dialog">
-              <img src="./screens/analysis.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.analysis.alt" alt="Weekly analysis page with a short summary, what is going well and things to work on." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.analysis.t">Weekly analysis</strong>
-              <span data-i18n="shot.analysis.c">A supportive review of what is working and what to fix next.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot reveal" style="--delay: 240ms">
             <button type="button" class="shot-open" data-shot="before-after" aria-haspopup="dialog">
-              <img src="./screens/before-after.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.before-after.alt" alt="Comparison card showing profit and loss before and after the start date with a chart and a table of metrics." />
+              <img src="./screens/before-after.webp" width="1300" height="811" loading="lazy" decoding="async" data-i18n-alt="shot.before-after.alt" alt="Profit and loss before and after the journal start date, with a chart and the first rows of a metrics table." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
               <strong data-i18n="shot.before-after.t">Before vs. after</strong>
-              <span data-i18n="shot.before-after.c">Compare your trading before and after you started the journal, metric by metric.</span>
+              <span data-i18n="shot.before-after.c">See whether the journal is helping.</span>
             </figcaption>
           </figure>
-          <figure class="shot reveal" style="--delay: 280ms">
+          <figure class="shot reveal" style="--delay: 200ms">
             <button type="button" class="shot-open" data-shot="dashboard-light" aria-haspopup="dialog">
-              <img src="./screens/dashboard-light.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard-light.alt" alt="The dashboard in light mode." />
+              <img src="./screens/dashboard-light.webp" width="858" height="535" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard-light.alt" alt="The dashboard tiles in the light theme." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
-              <strong data-i18n="shot.dashboard-light.t">Light theme</strong>
-              <span data-i18n="shot.dashboard-light.c">Follows Windows, or choose light, dark or Ultra dark yourself.</span>
+              <strong data-i18n="shot.dashboard-light.t">Light or dark</strong>
+              <span data-i18n="shot.dashboard-light.c">Follows Windows, or choose.</span>
             </figcaption>
           </figure>
         </div>
         <div class="phone-row" role="group" data-i18n-aria="shots.phones" aria-label="The iPhone app">
           <figure class="shot shot-phone reveal">
             <button type="button" class="shot-open" data-shot="phone-dashboard" aria-haspopup="dialog">
-              <img src="./screens/phone-dashboard.webp" width="780" height="1688" loading="lazy" decoding="async" data-i18n-alt="shot.phone-dashboard.alt" alt="The TradingJournal dashboard on an iPhone-sized screen with the account balance, net P&L and other tiles stacked in two columns." />
+              <img src="./screens/phone-dashboard.webp" width="780" height="850" loading="lazy" decoding="async" data-i18n-alt="shot.phone-dashboard.alt" alt="Dashboard tiles on an iPhone-sized screen." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
               <strong data-i18n="shot.phone-dashboard.t">On your iPhone</strong>
-              <span data-i18n="shot.phone-dashboard.c">The same journal on your phone: numbers, charts and grades, synced from your PC over home Wi-Fi.</span>
+              <span data-i18n="shot.phone-dashboard.c">Synced from your PC over home Wi-Fi.</span>
             </figcaption>
           </figure>
           <figure class="shot shot-phone reveal">
             <button type="button" class="shot-open" data-shot="phone-trade" aria-haspopup="dialog">
-              <img src="./screens/phone-trade.webp" width="780" height="1688" loading="lazy" decoding="async" data-i18n-alt="shot.phone-trade.alt" alt="A trade opened as a sheet on an iPhone-sized screen with its grade, details and candlestick chart." />
+              <img src="./screens/phone-trade.webp" width="780" height="850" loading="lazy" decoding="async" data-i18n-alt="shot.phone-trade.alt" alt="A trade on an iPhone-sized screen with its grade and details." />
               <span class="shot-zoom" aria-hidden="true">⤢</span>
             </button>
             <figcaption>
               <strong data-i18n="shot.phone-trade.t">Trades, anywhere</strong>
-              <span data-i18n="shot.phone-trade.c">Open any trade for its chart, grade and notes, even offline.</span>
+              <span data-i18n="shot.phone-trade.c">Grade and details, even offline.</span>
             </figcaption>
           </figure>
         </div>

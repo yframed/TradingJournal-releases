@@ -130,6 +130,52 @@ function enhanceTabs() {
   }
 }
 
+const LOCK_TEXT = {
+  en: { wrong: 'That password is not right.', wait: 'Too many tries. Wait a moment and try again.' },
+  es: { wrong: 'Esa contraseña no es correcta.', wait: 'Demasiados intentos. Espera un momento e inténtalo de nuevo.' },
+};
+
+/** Whole-site password lock (soft: this is a static site, so it keeps casual visitors out rather than being real security). */
+function wireSiteLock() {
+  const form = document.getElementById('site-lock-form');
+  const hash = document.querySelector('meta[name="site-lock"]')?.content;
+  if (!form || !hash) return;
+  const input = document.getElementById('site-lock-input');
+  const msg = document.getElementById('site-lock-msg');
+  let fails = 0;
+  let lockedUntil = 0;
+  const say = (kind) => {
+    msg.textContent = LOCK_TEXT[activeLang === 'es' ? 'es' : 'en'][kind];
+    msg.dataset.kind = kind;
+  };
+  if (document.documentElement.hasAttribute('data-locked')) setTimeout(() => input.focus(), 50);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (Date.now() < lockedUntil) return say('wait');
+    const ok = input.value.length > 0 && (await sha256Hex(`tj-site-pw:${input.value}`)) === hash;
+    if (!ok) {
+      fails += 1;
+      if (fails >= 4) lockedUntil = Date.now() + Math.min(30000, 3000 * 2 ** (fails - 4));
+      input.setAttribute('aria-invalid', 'true');
+      form.classList.remove('is-wrong');
+      void form.offsetWidth;
+      form.classList.add('is-wrong');
+      input.select();
+      return say('wrong');
+    }
+    try {
+      localStorage.setItem('tj-site-pass', hash);
+    } catch {}
+    document.documentElement.removeAttribute('data-locked');
+    // The site password also opens the download, so visitors are not asked twice.
+    try {
+      if (CODE_HASH) localStorage.setItem(UNLOCK_KEY, CODE_HASH);
+    } catch {}
+    unlockDownloads();
+    window.scrollTo(0, 0);
+  });
+}
+
 function wireGate() {
   const form = document.getElementById('gate');
   if (!form) return;
@@ -298,44 +344,42 @@ const ES_TEXT = {
   'dl.tab.terminal': 'Instalación fluida por terminal',
   'dl.tab.browser': 'Consejo de descarga directa',
   'dl.copy': 'Copiar',
+  'lock.title': 'TradingJournal',
+  'lock.sub': 'Este sitio es privado. Escribe la contraseña para continuar.',
+  'lock.label': 'Contraseña',
+  'lock.submit': 'Desbloquear',
   'gate.label': 'Código de acceso',
   'gate.hint': 'Escribe tu código de acceso para ver la descarga.',
   'gate.submit': 'Desbloquear descarga',
   'a11y.skip': 'Saltar al contenido',
-  "shot.phone-dashboard.t": "En tu iPhone",
-  "shot.phone-dashboard.c": "El mismo diario en tu teléfono: cifras, gráficos y calificaciones, sincronizados desde tu PC por el Wi-Fi de casa.",
-  "shot.phone-dashboard.alt": "El panel de TradingJournal en una pantalla del tamaño de un iPhone, con las tarjetas de saldo, P&L neto y más en dos columnas.",
-  "shot.phone-trade.t": "Operaciones, donde sea",
-  "shot.phone-trade.c": "Abre cualquier operación para ver su gráfico, calificación y notas, incluso sin conexión.",
-  "shot.phone-trade.alt": "Una operación abierta como hoja en una pantalla del tamaño de un iPhone con su calificación, detalles y gráfico de velas.",
   "shots.phones": "La app para iPhone",
-  "shot.dashboard.t": "Panel",
-  "shot.dashboard.c": "Tu P&L, tasa de acierto, factor de beneficio y calificaciones de un vistazo, para cualquier rango de fechas.",
-  "shot.dashboard.alt": "Panel de TradingJournal en modo oscuro: tarjetas de saldo, P&L neto, tasa de acierto, factor de beneficio y expectativa sobre un gráfico de P&L acumulado.",
-  "shot.trade-analysis.t": "Análisis de la operación",
-  "shot.trade-analysis.c": "Entrada y salida en el gráfico, revisión de FOMO y una calificación según tus propias reglas.",
-  "shot.trade-analysis.alt": "Una operación abierta en el panel lateral con su gráfico de velas, marcas de entrada y salida, revisión de FOMO y calificación de reglas.",
+  "shot.dashboard.t": "Tus cifras",
+  "shot.dashboard.c": "P&L, tasa de acierto y notas de un vistazo.",
+  "shot.dashboard.alt": "Tarjetas del panel con saldo, P&L neto, tasa de acierto, nota media y entradas por FOMO.",
+  "shot.trade-analysis.t": "Cada operación, calificada",
+  "shot.trade-analysis.c": "Entrada, salida y revisión de FOMO sobre el gráfico.",
+  "shot.trade-analysis.alt": "Gráfico de velas con marcas de entrada y salida y un veredicto: sin lateralización, bandas abiertas, en la banda inferior y sin FOMO.",
   "shot.calendar.t": "Calendario",
-  "shot.calendar.c": "Cada día de trading como un mapa de calor. Abre un día para ver sus operaciones.",
-  "shot.calendar.alt": "Calendario mensual donde cada día de trading se sombrea en verde o rojo según su ganancia o pérdida.",
-  "shot.playbook.t": "Playbook",
-  "shot.playbook.c": "Descubre qué setups funcionan y cuáles te cuestan en silencio.",
-  "shot.playbook.alt": "Página de playbook con una tarjeta por setup que muestra su tasa de acierto y su ganancia.",
-  "shot.rules.t": "Reglas y calificación",
-  "shot.rules.c": "Pesos, crédito parcial y comprobaciones manuales, todo bajo tu control.",
-  "shot.rules.alt": "Página de reglas y calificación con cada regla, su peso y la escala de calificaciones.",
-  "shot.analysis.t": "Análisis semanal",
-  "shot.analysis.c": "Un repaso constructivo de lo que funciona y de qué corregir después.",
-  "shot.analysis.alt": "Página de análisis semanal con un resumen breve, lo que va bien y cosas por mejorar.",
+  "shot.calendar.c": "Cada día en verde o rojo.",
+  "shot.calendar.alt": "Calendario donde cada día de trading se sombrea en verde o rojo con su ganancia o pérdida.",
+  "shot.analysis.t": "Repaso semanal",
+  "shot.analysis.c": "Qué funciona y qué corregir.",
+  "shot.analysis.alt": "Un resumen semanal breve con ganancia realizada, tasa de acierto y nota de reglas frente al periodo anterior.",
   "shot.before-after.t": "Antes y después",
-  "shot.before-after.c": "Compara tu trading antes y después de empezar el diario, métrica por métrica.",
-  "shot.before-after.alt": "Tarjeta de comparación con la ganancia y pérdida antes y después de la fecha de inicio, un gráfico y una tabla de métricas.",
-  "shot.dashboard-light.t": "Tema claro",
-  "shot.dashboard-light.c": "Sigue a Windows, o elige tú el claro, oscuro o Ultra oscuro.",
-  "shot.dashboard-light.alt": "El panel en modo claro.",
+  "shot.before-after.c": "Mira si el diario te ayuda.",
+  "shot.before-after.alt": "Ganancia y pérdida antes y después de empezar el diario, con un gráfico y las primeras filas de una tabla de métricas.",
+  "shot.dashboard-light.t": "Claro u oscuro",
+  "shot.dashboard-light.c": "Sigue a Windows, o tú eliges.",
+  "shot.dashboard-light.alt": "Las tarjetas del panel con el tema claro.",
+  "shot.phone-dashboard.t": "En tu iPhone",
+  "shot.phone-dashboard.c": "Sincronizado desde tu PC por el Wi-Fi de casa.",
+  "shot.phone-dashboard.alt": "Tarjetas del panel en una pantalla del tamaño de un iPhone.",
+  "shot.phone-trade.t": "Operaciones, donde sea",
+  "shot.phone-trade.c": "Calificación y detalles, incluso sin conexión.",
+  "shot.phone-trade.alt": "Una operación en una pantalla del tamaño de un iPhone con su calificación y detalles.",
   "shots.eyebrow": "Míralo en acción",
   "shots.title": "La app real, con datos de ejemplo",
-  "shots.sub": "Cada imagen es una captura de TradingJournal, hecha con el diario de ejemplo inventado que incluye la app. Pulsa una para ampliarla.",
+  "shots.sub": "Primeros planos de la app real, con datos de ejemplo inventados. Pulsa una para ampliarla.",
   "shots.close": "Cerrar",
   "nav.screens": "Capturas",
   'cta.mobile': 'Cómo tenerla en el iPhone',
@@ -1051,6 +1095,7 @@ wireSpotlightAndReveal();
 applyLanguage(activeLang, false);
 restoreUnlock();
 wireGate();
+wireSiteLock();
 wireCopyLink();
 enhanceTabs();
 wireShots();

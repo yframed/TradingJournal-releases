@@ -1095,5 +1095,21 @@ html:not([data-mobile]) [data-mobile-only] { display: none !important; }
 /* Phone screenshots: two portrait pictures side by side */
 .phone-row { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 28px; justify-content: center; margin-top: 44px; }
 .shot-phone .shot-open { border-radius: 26px; }
-.shot-phone .shot-open img { aspect-ratio: 780 / 1688; object-position: top center; }
+.shot-phone .shot-open img { aspect-ratio: 780 / 850; object-position: top center; }
 @media (max-width: 640px) { .phone-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .shot-phone figcaption span { display: none; } }
+
+/* Whole-site password lock */
+.site-lock { display: none; }
+html[data-locked] body > :not(.site-lock) { display: none !important; }
+html[data-locked] .site-lock { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: var(--bg, #0b0d14); }
+.site-lock-card { width: min(360px, 100%); display: grid; gap: 14px; justify-items: center; text-align: center; padding: 32px 26px; border: 1px solid var(--border); border-radius: 18px; background: rgba(255, 255, 255, .03); }
+.site-lock-card img { border-radius: 12px; }
+.site-lock-card h1 { margin: 0; font-size: 22px; }
+.site-lock-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.site-lock-card input { width: 100%; box-sizing: border-box; text-align: center; letter-spacing: .3em; font-size: 20px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: rgba(0, 0, 0, .3); color: inherit; }
+.site-lock-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.site-lock-card .btn { width: 100%; justify-content: center; }
+.site-lock-card.is-wrong { animation: lockShake .35s; }
+@keyframes lockShake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .site-lock-card.is-wrong { animation: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
