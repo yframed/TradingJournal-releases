@@ -4,11 +4,76 @@ const LATEST_PAGE = `https://github.com/${REPO}/releases/latest`;
 const FALLBACK_EXE = `https://github.com/${REPO}/releases/download/installer/TradingJournal-Installer.exe`;
 const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
 const LANG_KEY = 'tj-site-lang';
+/* Download access code: only a salted SHA-256 of it lives here (change it with `npm run site:code`). */
+const CODE_HASH = '1f7eda63a1e9a25b91092f149e4464ba361550e9decedc7a1922f2e71c22c6cc';
+const UNLOCK_KEY = 'tj-site-unlock';
+const GATE_TEXT = {
+  en: { wrong: 'That code is not right. Check it and try again.', wait: 'Too many tries. Wait a few seconds.', ok: 'Unlocked. Your download is ready below.' },
+  es: { wrong: 'Ese código no es correcto. Revísalo e inténtalo de nuevo.', wait: 'Demasiados intentos. Espera unos segundos.', ok: 'Desbloqueado. Tu descarga está lista abajo.' },
+};
+let downloadUrl = FALLBACK_EXE;
+const isUnlocked = () => document.documentElement.hasAttribute('data-unlocked');
+const normalizeCode = (v) => String(v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 function setDownloadTarget(url) {
+  downloadUrl = url;
+  // Until the code is entered every download button leads to the code box instead of the file.
   for (const el of document.querySelectorAll('[data-download-link]')) {
-    el.setAttribute('href', url);
+    el.setAttribute('href', isUnlocked() ? url : '#download');
   }
+}
+
+function unlockDownloads() {
+  document.documentElement.setAttribute('data-unlocked', '');
+  setDownloadTarget(downloadUrl);
+}
+
+/** The code box: compares a salted hash of what was typed, so the code itself is never in the page. */
+function wireGate() {
+  const form = document.getElementById('gate');
+  if (!form) return;
+  const input = document.getElementById('gate-code');
+  const msg = document.getElementById('gate-msg');
+  let fails = 0;
+  let lockedUntil = 0;
+  const say = (kind) => {
+    const dict = GATE_TEXT[activeLang === 'es' ? 'es' : 'en'];
+    msg.textContent = dict[kind];
+    msg.dataset.kind = kind;
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (Date.now() < lockedUntil) return say('wait');
+    const norm = normalizeCode(input.value);
+    const ok = norm.length > 0 && CODE_HASH !== '' && (await sha256Hex(`tj-site:${norm}`)) === CODE_HASH;
+    if (!ok) {
+      fails += 1;
+      if (fails >= 4) lockedUntil = Date.now() + Math.min(30000, 3000 * 2 ** (fails - 4));
+      input.setAttribute('aria-invalid', 'true');
+      form.classList.remove('is-wrong');
+      void form.offsetWidth;
+      form.classList.add('is-wrong');
+      return say('wrong');
+    }
+    input.removeAttribute('aria-invalid');
+    try {
+      localStorage.setItem(UNLOCK_KEY, CODE_HASH);
+    } catch {}
+    unlockDownloads();
+    say('ok');
+    document.querySelector('[data-gated] [data-download-link]')?.focus();
+  });
+}
+
+/** Someone who already entered the right code on this browser doesn't have to do it again. */
+function restoreUnlock() {
+  try {
+    if (CODE_HASH && localStorage.getItem(UNLOCK_KEY) === CODE_HASH) document.documentElement.setAttribute('data-unlocked', '');
+  } catch {}
 }
 
 async function hydrateDownloadLinks() {
@@ -136,6 +201,9 @@ const ES_TEXT = {
   'dl.tab.terminal': 'Instalación fluida por terminal',
   'dl.tab.browser': 'Consejo de descarga directa',
   'dl.copy': 'Copiar',
+  'gate.label': 'Código de acceso',
+  'gate.hint': 'Escribe tu código de acceso para ver la descarga.',
+  'gate.submit': 'Desbloquear descarga',
   'footer.brand': 'TradingJournal · Diario local de opciones y acciones',
 };
 
@@ -828,4 +896,6 @@ wireTabs();
 wireCopyButton();
 wireSpotlightAndReveal();
 applyLanguage(activeLang, false);
+restoreUnlock();
+wireGate();
 void hydrateDownloadLinks();

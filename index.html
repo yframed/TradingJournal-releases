@@ -61,7 +61,7 @@
             <a
               class="btn primary lg"
               data-download-link
-              href="https://github.com/yframed/TradingJournal-releases/releases/download/installer/TradingJournal-Installer.exe"
+              href="#download"
             >
               <span data-i18n="cta.download">Download for Windows</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -430,11 +430,21 @@
               Free per-user installation with automatic updates and full data preservation whenever new improvements ship.
             </p>
 
-            <div class="hero-actions">
+            <form class="gate" id="gate" autocomplete="off" novalidate>
+              <label for="gate-code" data-i18n="gate.label">Access code</label>
+              <p class="gate-hint" data-i18n="gate.hint">Enter your access code to see the download.</p>
+              <div class="gate-row">
+                <input id="gate-code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" autocomplete="off" aria-describedby="gate-msg" />
+                <button class="btn primary" type="submit" data-i18n="gate.submit">Unlock download</button>
+              </div>
+              <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="hero-actions" data-gated>
               <a
                 class="btn primary lg"
                 data-download-link
-                href="https://github.com/yframed/TradingJournal-releases/releases/download/installer/TradingJournal-Installer.exe"
+                href="#download"
               >
                 <span data-i18n="cta.download">Download for Windows</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -453,7 +463,7 @@
             </div>
           </div>
 
-          <div class="dl-right">
+          <div class="dl-right" data-gated>
             <div class="dl-mode-tabs" role="tablist" data-i18n-aria="dl.tablist" aria-label="Install method">
               <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-dl-mode="terminal" data-i18n="dl.tab.terminal">
                 Smooth Terminal Install

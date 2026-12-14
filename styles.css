@@ -977,3 +977,26 @@ h1 {
   .preview-chart circle,
   .fomo-fill { transition: none; }
 }
+
+/* ---- Download access code ------------------------------------------------------------------------------ */
+.gate { display: grid; gap: 8px; max-width: 420px; margin-bottom: 4px; }
+.gate label { font-weight: 600; }
+.gate-hint { margin: 0; color: var(--muted, #9aa3b2); font-size: 14px; }
+.gate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.gate-row input {
+  flex: 1 1 160px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 8px; letter-spacing: .16em; text-transform: uppercase;
+  font: 600 16px/1 ui-monospace, SFMono-Regular, Consolas, monospace; color: inherit;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .16); border-bottom-color: rgba(255, 255, 255, .4);
+}
+.gate-row input:focus-visible { outline: 2px solid var(--accent, #8b78f0); outline-offset: 2px; }
+.gate-row input[aria-invalid="true"] { border-color: #ef4444; }
+.gate-row .btn { height: 44px; }
+.gate-msg { margin: 0; min-height: 20px; font-size: 14px; }
+.gate-msg[data-kind="wrong"], .gate-msg[data-kind="wait"] { color: #fca5a5; }
+.gate-msg[data-kind="ok"] { color: #86efac; }
+.gate.is-wrong .gate-row { animation: gateShake .32s ease; }
+@keyframes gateShake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+/* Until the code is entered the download buttons and install commands stay hidden; afterwards the form goes away. */
+html:not([data-unlocked]) [data-gated] { display: none !important; }
+html[data-unlocked] .gate { display: none; }
+@media (prefers-reduced-motion: reduce) { .gate.is-wrong .gate-row { animation: none; } }
