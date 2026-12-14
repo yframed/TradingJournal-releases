@@ -1,7 +1,7 @@
 const FALLBACK_VERSION = '1.1.34';
 const REPO = 'yframed/TradingJournal-releases';
 const LATEST_PAGE = `https://github.com/${REPO}/releases/latest`;
-const FALLBACK_EXE = `${LATEST_PAGE}/download/TradingJournal-Installer-${FALLBACK_VERSION}.exe`;
+const FALLBACK_EXE = `https://github.com/${REPO}/releases/download/installer/TradingJournal-Installer.exe`;
 const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
 const LANG_KEY = 'tj-site-lang';
 
@@ -18,17 +18,17 @@ async function hydrateDownloadLinks() {
     if (!res.ok) return;
     const rel = await res.json();
     const assets = rel.assets || [];
-    const exe = assets.find((a) => /^TradingJournal-Installer-.*\.exe$/i.test(a.name)) ?? assets.find((a) => /^TradingJournal-Setup-.*\.exe$/i.test(a.name));
-    const zip = assets.find((a) => /^TradingJournal-.*\.zip$/i.test(a.name));
+    const exe = assets.find((a) => /^TradingJournal-Installer.*\.exe$/i.test(a.name));
     if (exe?.browser_download_url) setDownloadTarget(exe.browser_download_url);
 
+    const zip = assets.find((a) => /^TradingJournal-.*\.zip$/i.test(a.name));
     const zipBtn = document.getElementById('zip-download-link');
     if (zipBtn && zip?.browser_download_url) {
       zipBtn.setAttribute('href', zip.browser_download_url);
       zipBtn.hidden = false;
     }
   } catch {
-    // Keep static fallback URL pointing cleanly to the latest installer.
+    // Keep static fallback URL pointing cleanly to the Fluent web installer.
   }
 }
 
