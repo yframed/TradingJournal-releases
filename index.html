@@ -16,8 +16,18 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      /* Phones and tablets get the iPhone instructions instead of the Windows download (set before first paint). */
+      (function () {
+        var u = navigator.userAgent;
+        if (/iPhone|iPad|iPod|Android|Mobile/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) {
+          document.documentElement.setAttribute('data-mobile', '');
+        }
+      })();
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
     <div class="bg-glow" aria-hidden="true">
       <span class="orb orb-1"></span>
       <span class="orb orb-2"></span>
@@ -32,6 +42,7 @@
         </a>
         <nav class="nav" data-i18n-aria="nav.aria" aria-label="Primary navigation">
           <a class="hide-sm" href="#workflow" data-i18n="nav.workflow">Workflow</a>
+          <a class="hide-sm" href="#screens" data-i18n="nav.screens">Screens</a>
           <a class="hide-sm" href="#features" data-i18n="nav.features">Features</a>
           <a class="hide-sm" href="#analysis" data-i18n="nav.analysis">Analysis</a>
           <a class="hide-sm" href="#security" data-i18n="nav.privacy">Privacy</a>
@@ -44,7 +55,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="wrap hero">
         <div class="hero-copy reveal">
           <span class="pill">
@@ -61,12 +72,16 @@
             <a
               class="btn primary lg"
               data-download-link
+              data-desktop-only
               href="#download"
             >
               <span data-i18n="cta.download">Download for Windows</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 2.5v8.25m0 0L4.75 7.5M8 10.75l3.25-3.25M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
+            </a>
+            <a class="btn primary lg" data-mobile-only href="#download">
+              <span data-i18n="cta.mobile">How to get it on iPhone</span>
             </a>
             <a class="btn ghost lg" href="#workflow">
               <span data-i18n="hero.explore">Explore workflow</span>
@@ -300,6 +315,127 @@
       </section>
 
       <!-- Features Grid -->
+      <!-- Real screenshots of the app, made with the built-in sample data -->
+      <section class="wrap section" id="screens">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="shots.eyebrow">See it in action</span>
+          <h2 data-i18n="shots.title">The real app, with sample data</h2>
+          <p data-i18n="shots.sub">Every picture below is a screenshot of TradingJournal itself, made from the made-up sample journal that ships with the app. Click one to enlarge it.</p>
+        </div>
+        <div class="shots-grid">
+          <figure class="shot shot-wide reveal" style="--delay: 0ms">
+            <button type="button" class="shot-open" data-shot="dashboard" aria-haspopup="dialog">
+              <img src="./screens/dashboard.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard.alt" alt="TradingJournal dashboard in dark mode: account balance, net P&L, win rate, profit factor and expectancy tiles above a cumulative P&L chart." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.dashboard.t">Dashboard</strong>
+              <span data-i18n="shot.dashboard.c">Your P&L, win rate, profit factor and grade mix at a glance, for any date range.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 40ms">
+            <button type="button" class="shot-open" data-shot="trade-analysis" aria-haspopup="dialog">
+              <img src="./screens/trade-analysis.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.trade-analysis.alt" alt="A trade open in the side panel with its candlestick chart, entry and exit markers, FOMO check and rule grade." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.trade-analysis.t">Trade analysis</strong>
+              <span data-i18n="shot.trade-analysis.c">Entry and exit on the chart, a FOMO check and a grade against your own rules.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 80ms">
+            <button type="button" class="shot-open" data-shot="calendar" aria-haspopup="dialog">
+              <img src="./screens/calendar.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.calendar.alt" alt="Monthly calendar where each trading day is shaded green or red by its profit or loss." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.calendar.t">Calendar</strong>
+              <span data-i18n="shot.calendar.c">Every trading day as a heat map. Open a day to see its trades.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 120ms">
+            <button type="button" class="shot-open" data-shot="playbook" aria-haspopup="dialog">
+              <img src="./screens/playbook.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.playbook.alt" alt="Playbook page with one card per trading setup showing its win rate and profit." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.playbook.t">Playbook</strong>
+              <span data-i18n="shot.playbook.c">See which setups pay and which ones quietly cost you.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 160ms">
+            <button type="button" class="shot-open" data-shot="rules" aria-haspopup="dialog">
+              <img src="./screens/rules.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.rules.alt" alt="Rules and grading page listing each rule with its weight and the grade scale." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.rules.t">Rules & grading</strong>
+              <span data-i18n="shot.rules.c">Weights, partial credit and manual checks, all under your control.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 200ms">
+            <button type="button" class="shot-open" data-shot="analysis" aria-haspopup="dialog">
+              <img src="./screens/analysis.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.analysis.alt" alt="Weekly analysis page with a short summary, what is going well and things to work on." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.analysis.t">Weekly analysis</strong>
+              <span data-i18n="shot.analysis.c">A supportive review of what is working and what to fix next.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 240ms">
+            <button type="button" class="shot-open" data-shot="before-after" aria-haspopup="dialog">
+              <img src="./screens/before-after.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.before-after.alt" alt="Comparison card showing profit and loss before and after the start date with a chart and a table of metrics." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.before-after.t">Before vs. after</strong>
+              <span data-i18n="shot.before-after.c">Compare your trading before and after you started the journal, metric by metric.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 280ms">
+            <button type="button" class="shot-open" data-shot="dashboard-light" aria-haspopup="dialog">
+              <img src="./screens/dashboard-light.webp" width="2160" height="1350" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard-light.alt" alt="The dashboard in light mode." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.dashboard-light.t">Light theme</strong>
+              <span data-i18n="shot.dashboard-light.c">Follows Windows, or choose light, dark or Ultra dark yourself.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="phone-row" role="group" data-i18n-aria="shots.phones" aria-label="The iPhone app">
+          <figure class="shot shot-phone reveal">
+            <button type="button" class="shot-open" data-shot="phone-dashboard" aria-haspopup="dialog">
+              <img src="./screens/phone-dashboard.webp" width="780" height="1688" loading="lazy" decoding="async" data-i18n-alt="shot.phone-dashboard.alt" alt="The TradingJournal dashboard on an iPhone-sized screen with the account balance, net P&L and other tiles stacked in two columns." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.phone-dashboard.t">On your iPhone</strong>
+              <span data-i18n="shot.phone-dashboard.c">The same journal on your phone: numbers, charts and grades, synced from your PC over home Wi-Fi.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot shot-phone reveal">
+            <button type="button" class="shot-open" data-shot="phone-trade" aria-haspopup="dialog">
+              <img src="./screens/phone-trade.webp" width="780" height="1688" loading="lazy" decoding="async" data-i18n-alt="shot.phone-trade.alt" alt="A trade opened as a sheet on an iPhone-sized screen with its grade, details and candlestick chart." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.phone-trade.t">Trades, anywhere</strong>
+              <span data-i18n="shot.phone-trade.c">Open any trade for its chart, grade and notes, even offline.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <dialog id="shot-dialog" class="shot-dialog" aria-labelledby="shot-title">
+        <div class="shot-dialog-bar">
+          <p id="shot-title"></p>
+          <button type="button" class="shot-close" id="shot-close" data-i18n="shots.close">Close</button>
+        </div>
+        <img id="shot-big" alt="" />
+      </dialog>
+
       <section class="wrap section" id="features">
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="feat.eyebrow">Capabilities</span>
@@ -430,7 +566,34 @@
               Free per-user installation with automatic updates and full data preservation whenever new improvements ship.
             </p>
 
-            <form class="gate" id="gate" autocomplete="off" novalidate>
+            <div class="mobile-get" data-mobile-only>
+              <p class="muted dl-lead" data-i18n="mget.lead">
+                TradingJournal for iPhone is not in an app store: you set it up from the Windows app on your PC. Here is how.
+              </p>
+              <ol class="mobile-steps">
+                <li>
+                  <strong data-i18n="mget.s1.title">Install it on your Windows PC</strong>
+                  <span data-i18n="mget.s1.body">Open this page on your computer to download it, or send yourself the link.</span>
+                  <button type="button" class="btn ghost" id="copy-page-link" data-i18n="mget.copy">Copy this page's link</button>
+                  <span class="gate-msg" id="copy-link-msg" role="status" aria-live="polite"></span>
+                </li>
+                <li>
+                  <strong data-i18n="mget.s2.title">Turn on the phone app</strong>
+                  <span data-i18n="mget.s2.body">On the PC, open Settings → Phone app, switch on “On your Wi-Fi” and choose a sync passphrase.</span>
+                </li>
+                <li>
+                  <strong data-i18n="mget.s3.title">Scan the QR code with your iPhone</strong>
+                  <span data-i18n="mget.s3.body">Use the camera on the same Wi-Fi. A short setup page walks you through trusting your PC and adding TradingJournal to your Home Screen.</span>
+                </li>
+                <li>
+                  <strong data-i18n="mget.s4.title">Open it and connect</strong>
+                  <span data-i18n="mget.s4.body">Choose a PIN for the phone and enter your sync passphrase. Your trades sync over your home Wi-Fi and stay available offline.</span>
+                </li>
+              </ol>
+              <p class="muted small" data-i18n="mget.note">Made for iPhone and Safari. Your journal never leaves your own network.</p>
+            </div>
+
+            <form class="gate" id="gate" data-desktop-only autocomplete="off" novalidate>
               <label for="gate-code" data-i18n="gate.label">Access code</label>
               <p class="gate-hint" data-i18n="gate.hint">Enter your access code to see the download.</p>
               <div class="gate-row">
@@ -440,7 +603,7 @@
               <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
             </form>
 
-            <div class="hero-actions" data-gated>
+            <div class="hero-actions" data-gated data-desktop-only>
               <a
                 class="btn primary lg"
                 data-download-link
@@ -463,7 +626,7 @@
             </div>
           </div>
 
-          <div class="dl-right" data-gated>
+          <div class="dl-right" data-gated data-desktop-only>
             <div class="dl-mode-tabs" role="tablist" data-i18n-aria="dl.tablist" aria-label="Install method">
               <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-dl-mode="terminal" data-i18n="dl.tab.terminal">
                 Smooth Terminal Install

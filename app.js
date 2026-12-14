@@ -33,6 +33,103 @@ function unlockDownloads() {
 }
 
 /** The code box: compares a salted hash of what was typed, so the code itself is never in the page. */
+/** Screenshot gallery: click a picture to enlarge it in a dialog (Esc closes it and focus goes back to the picture). */
+function wireShots() {
+  const dlg = document.getElementById('shot-dialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const big = document.getElementById('shot-big');
+  const title = document.getElementById('shot-title');
+  let opener = null;
+  document.querySelectorAll('.shot-open').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      const cap = btn.closest('figure')?.querySelector('figcaption strong');
+      opener = btn;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      title.textContent = cap?.textContent ?? '';
+      dlg.showModal();
+    });
+  });
+  const close = () => dlg.close();
+  document.getElementById('shot-close')?.addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); }); // click on the dark backdrop
+  dlg.addEventListener('close', () => { big.removeAttribute('src'); opener?.focus(); });
+}
+
+/** Phones: send yourself the link so the PC can download it. */
+function wireCopyLink() {
+  const btn = document.getElementById('copy-page-link');
+  const msg = document.getElementById('copy-link-msg');
+  if (!btn || !msg) return;
+  btn.addEventListener('click', async () => {
+    const url = location.href.split('#')[0];
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    } catch {}
+    if (!ok && navigator.share) {
+      try {
+        await navigator.share({ url, title: 'TradingJournal' });
+        ok = true;
+      } catch {}
+    }
+    const es = activeLang === 'es';
+    msg.textContent = ok ? (es ? 'Enlace copiado.' : 'Link copied.') : es ? 'No se pudo copiar. Mantén pulsado el enlace de la barra de direcciones.' : 'Could not copy. Press and hold the address bar link.';
+  });
+}
+
+/**
+ * Tabs: link every tab to its panel, keep one tab in the tab order and move between them with the arrow keys,
+ * Home and End (the pattern screen readers and keyboard users expect from role="tablist").
+ */
+function enhanceTabs() {
+  const groups = [
+    { tab: '[data-preview-mode]', tabKey: 'previewMode', panel: '[data-preview-panel]', panelKey: 'previewPanel', name: 'pv' },
+    { tab: '[data-dl-mode]', tabKey: 'dlMode', panel: '[data-dl-panel]', panelKey: 'dlPanel', name: 'dl' },
+    { tab: '[data-wf]', tabKey: 'wf', panel: '#wf-detail', panelKey: null, name: 'wf' },
+  ];
+  for (const g of groups) {
+    const tabs = [...document.querySelectorAll(g.tab)];
+    if (!tabs.length) continue;
+    const panels = [...document.querySelectorAll(g.panel)];
+    tabs.forEach((tab, i) => {
+      tab.id ||= `tab-${g.name}-${i}`;
+      const panel = g.panelKey ? panels.find((p) => p.dataset[g.panelKey] === tab.dataset[g.tabKey]) : panels[0];
+      if (panel) {
+        panel.id ||= `panel-${g.name}-${g.panelKey ? tab.dataset[g.tabKey] : 'main'}`;
+        panel.setAttribute('role', 'tabpanel');
+        tab.setAttribute('aria-controls', panel.id);
+        if (g.panelKey) panel.setAttribute('aria-labelledby', tab.id);
+        panel.tabIndex = 0;
+      }
+    });
+    const sync = () => {
+      const sel = tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
+      tabs.forEach((t) => (t.tabIndex = t === sel ? 0 : -1));
+      if (!g.panelKey && panels[0]) panels[0].setAttribute('aria-labelledby', sel.id);
+    };
+    sync();
+    const mo = new MutationObserver(sync);
+    tabs.forEach((t) => mo.observe(t, { attributes: true, attributeFilter: ['aria-selected'] }));
+    tabs[0].parentElement.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const key = e.key;
+      let next = -1;
+      if (key === 'ArrowRight' || key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (key === 'ArrowLeft' || key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (key === 'Home') next = 0;
+      else if (key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  }
+}
+
 function wireGate() {
   const form = document.getElementById('gate');
   if (!form) return;
@@ -204,6 +301,55 @@ const ES_TEXT = {
   'gate.label': 'Código de acceso',
   'gate.hint': 'Escribe tu código de acceso para ver la descarga.',
   'gate.submit': 'Desbloquear descarga',
+  'a11y.skip': 'Saltar al contenido',
+  "shot.phone-dashboard.t": "En tu iPhone",
+  "shot.phone-dashboard.c": "El mismo diario en tu teléfono: cifras, gráficos y calificaciones, sincronizados desde tu PC por el Wi-Fi de casa.",
+  "shot.phone-dashboard.alt": "El panel de TradingJournal en una pantalla del tamaño de un iPhone, con las tarjetas de saldo, P&L neto y más en dos columnas.",
+  "shot.phone-trade.t": "Operaciones, donde sea",
+  "shot.phone-trade.c": "Abre cualquier operación para ver su gráfico, calificación y notas, incluso sin conexión.",
+  "shot.phone-trade.alt": "Una operación abierta como hoja en una pantalla del tamaño de un iPhone con su calificación, detalles y gráfico de velas.",
+  "shots.phones": "La app para iPhone",
+  "shot.dashboard.t": "Panel",
+  "shot.dashboard.c": "Tu P&L, tasa de acierto, factor de beneficio y calificaciones de un vistazo, para cualquier rango de fechas.",
+  "shot.dashboard.alt": "Panel de TradingJournal en modo oscuro: tarjetas de saldo, P&L neto, tasa de acierto, factor de beneficio y expectativa sobre un gráfico de P&L acumulado.",
+  "shot.trade-analysis.t": "Análisis de la operación",
+  "shot.trade-analysis.c": "Entrada y salida en el gráfico, revisión de FOMO y una calificación según tus propias reglas.",
+  "shot.trade-analysis.alt": "Una operación abierta en el panel lateral con su gráfico de velas, marcas de entrada y salida, revisión de FOMO y calificación de reglas.",
+  "shot.calendar.t": "Calendario",
+  "shot.calendar.c": "Cada día de trading como un mapa de calor. Abre un día para ver sus operaciones.",
+  "shot.calendar.alt": "Calendario mensual donde cada día de trading se sombrea en verde o rojo según su ganancia o pérdida.",
+  "shot.playbook.t": "Playbook",
+  "shot.playbook.c": "Descubre qué setups funcionan y cuáles te cuestan en silencio.",
+  "shot.playbook.alt": "Página de playbook con una tarjeta por setup que muestra su tasa de acierto y su ganancia.",
+  "shot.rules.t": "Reglas y calificación",
+  "shot.rules.c": "Pesos, crédito parcial y comprobaciones manuales, todo bajo tu control.",
+  "shot.rules.alt": "Página de reglas y calificación con cada regla, su peso y la escala de calificaciones.",
+  "shot.analysis.t": "Análisis semanal",
+  "shot.analysis.c": "Un repaso constructivo de lo que funciona y de qué corregir después.",
+  "shot.analysis.alt": "Página de análisis semanal con un resumen breve, lo que va bien y cosas por mejorar.",
+  "shot.before-after.t": "Antes y después",
+  "shot.before-after.c": "Compara tu trading antes y después de empezar el diario, métrica por métrica.",
+  "shot.before-after.alt": "Tarjeta de comparación con la ganancia y pérdida antes y después de la fecha de inicio, un gráfico y una tabla de métricas.",
+  "shot.dashboard-light.t": "Tema claro",
+  "shot.dashboard-light.c": "Sigue a Windows, o elige tú el claro, oscuro o Ultra oscuro.",
+  "shot.dashboard-light.alt": "El panel en modo claro.",
+  "shots.eyebrow": "Míralo en acción",
+  "shots.title": "La app real, con datos de ejemplo",
+  "shots.sub": "Cada imagen es una captura de TradingJournal, hecha con el diario de ejemplo inventado que incluye la app. Pulsa una para ampliarla.",
+  "shots.close": "Cerrar",
+  "nav.screens": "Capturas",
+  'cta.mobile': 'Cómo tenerla en el iPhone',
+  'mget.lead': 'TradingJournal para iPhone no está en una tienda de aplicaciones: la configuras desde la app de Windows en tu PC. Así se hace.',
+  'mget.s1.title': 'Instálala en tu PC con Windows',
+  'mget.s1.body': 'Abre esta página en tu computadora para descargarla, o envíate el enlace.',
+  'mget.copy': 'Copiar el enlace de esta página',
+  'mget.s2.title': 'Activa la app del teléfono',
+  'mget.s2.body': 'En el PC, abre Configuración → App del teléfono, activa «En tu Wi-Fi» y elige una frase de sincronización.',
+  'mget.s3.title': 'Escanea el código QR con tu iPhone',
+  'mget.s3.body': 'Usa la cámara en el mismo Wi-Fi. Una página breve te guía para confiar en tu PC y añadir TradingJournal a tu pantalla de inicio.',
+  'mget.s4.title': 'Ábrela y conéctala',
+  'mget.s4.body': 'Elige un PIN para el teléfono y escribe tu frase de sincronización. Tus operaciones se sincronizan por tu Wi-Fi de casa y siguen disponibles sin conexión.',
+  'mget.note': 'Hecha para iPhone y Safari. Tu diario nunca sale de tu propia red.',
   'footer.brand': 'TradingJournal · Diario local de opciones y acciones',
 };
 
@@ -215,6 +361,7 @@ const ES_HTML = {
 };
 
 const ES_ARIA = {
+  'shots.phones': 'La app para iPhone',
   'nav.aria': 'Navegación principal',
   'lang.aria': 'Idioma',
   'preview.aria': 'Vista previa interactiva de TradingJournal',
@@ -597,11 +744,13 @@ const EN_META = {
 const EN_TEXT = new Map();
 const EN_HTML = new Map();
 const EN_ARIA = new Map();
+const EN_ALT = new Map();
 
 function captureEnglishSnapshots() {
   document.querySelectorAll('[data-i18n]').forEach((el) => EN_TEXT.set(el, el.textContent));
   document.querySelectorAll('[data-i18n-html]').forEach((el) => EN_HTML.set(el, el.innerHTML));
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => EN_ARIA.set(el, el.getAttribute('aria-label') || ''));
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => EN_ALT.set(el, el.getAttribute('alt') || ''));
 }
 
 function renderChecks(containerId, checks) {
@@ -752,6 +901,10 @@ function applyLanguage(lang, persist = true) {
     const key = el.dataset.i18nHtml;
     el.innerHTML = activeLang === 'es' ? (ES_HTML[key] ?? enVal) : enVal;
   });
+  EN_ALT.forEach((enVal, el) => {
+    const key = el.dataset.i18nAlt;
+    el.setAttribute('alt', activeLang === 'es' ? (ES_TEXT[key] ?? enVal) : enVal);
+  });
   EN_ARIA.forEach((enVal, el) => {
     const key = el.dataset.i18nAria;
     el.setAttribute('aria-label', activeLang === 'es' ? (ES_ARIA[key] ?? enVal) : enVal);
@@ -898,4 +1051,7 @@ wireSpotlightAndReveal();
 applyLanguage(activeLang, false);
 restoreUnlock();
 wireGate();
+wireCopyLink();
+enhanceTabs();
+wireShots();
 void hydrateDownloadLinks();

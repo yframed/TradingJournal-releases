@@ -945,13 +945,19 @@ h1 {
   .hero,
   .download-box,
   .workflow-detail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .wrap { width: min(1220px, calc(100% - 36px)); }
+  .wrap { width: min(1220px, calc(100% - 32px)); }
+  .topbar-inner { gap: 10px; height: 64px; }
+  .brand { font-size: 14px; gap: 8px; min-width: 0; }
+  .brand img { width: 28px; height: 28px; }
+  .nav { gap: 6px; min-width: 0; }
+  .lang-switch { margin: 0; }
+  .nav .btn.sm { padding: 9px 11px; }
   .nav a.hide-sm { display: none; }
   .grid-3,
   .grid-2,
@@ -1000,3 +1006,94 @@ h1 {
 html:not([data-unlocked]) [data-gated] { display: none !important; }
 html[data-unlocked] .gate { display: none; }
 @media (prefers-reduced-motion: reduce) { .gate.is-wrong .gate-row { animation: none; } }
+
+/* ============================================================ Accessibility and every screen size */
+/* One visible focus ring everywhere (buttons that reset their own styles had none). */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+:where([role="tabpanel"]):focus-visible { outline-offset: 4px; }
+/* Skip link: first thing a keyboard or screen-reader user reaches */
+.skip-link {
+  position: fixed; left: 12px; top: -64px; z-index: 100; padding: 11px 18px; border-radius: 10px; font-weight: 700;
+  background: var(--accent); color: #fff; transition: top .2s var(--ease-expo);
+}
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+/* Phones and tablets: instructions for the iPhone app instead of a Windows download */
+html[data-mobile] [data-desktop-only] { display: none !important; }
+html:not([data-mobile]) [data-mobile-only] { display: none !important; }
+.mobile-steps { list-style: none; counter-reset: step; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.mobile-steps li {
+  counter-increment: step; position: relative; display: grid; gap: 4px; justify-items: start; padding: 14px 16px 14px 56px;
+  background: rgba(255, 255, 255, .035); border: 1px solid var(--border); border-radius: 12px; color: #c8d0dc; font-size: 14.5px;
+}
+.mobile-steps li::before {
+  content: counter(step); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 'JetBrains Mono', monospace; color: #d6ccff; background: rgba(139, 120, 240, .2); border: 1px solid rgba(139, 120, 240, .45);
+}
+.mobile-steps strong { color: var(--text); font-size: 15px; }
+.mobile-steps .btn { margin-top: 6px; }
+.small { font-size: 13.5px; }
+/* Touch screens: comfortable targets (at least 44 px) for the small controls */
+@media (pointer: coarse) {
+  .lang-btn, .tf-pills button, [data-tf], [data-sample], .tab-pill, .copy-pill { box-sizing: border-box; min-height: 40px; min-width: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .nav a:not(.btn):not(.hide-sm), .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav a.hide-sm { display: none; }
+}
+/* Long unbreakable text (the install command) scrolls inside its own box instead of widening the page */
+.cmd-box { min-width: 0; }
+.cmd-box code { min-width: 0; }
+/* Very small phones and very large monitors */
+@media (max-width: 360px) { .brand span { display: none; } .hero-actions .btn { width: 100%; justify-content: center; } }
+@media (min-width: 1700px) { html { font-size: 106%; } }
+@media (forced-colors: active) {
+  .btn, .tab-pill, .wf-step, .lang-btn, .gate-row input { border: 1px solid ButtonText; }
+  .lang-btn.is-active, .tab-pill.is-active, .wf-step.is-active { border-color: Highlight; outline: 2px solid Highlight; }
+}
+@media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
+
+/* ---- Screenshot gallery -------------------------------------------------------------------------------- */
+.shots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.shot { margin: 0; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.shot-wide { grid-column: 1 / -1; }
+.shot-open {
+  all: unset; box-sizing: border-box; position: relative; display: block; cursor: zoom-in; overflow: hidden; border-radius: 14px;
+  border: 1px solid var(--border-strong); background: #0d1018; box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .8);
+  transition: transform .35s var(--ease-expo), border-color .25s, box-shadow .35s;
+}
+.shot-open:hover { transform: translateY(-3px); border-color: rgba(139, 120, 240, .55); box-shadow: 0 30px 70px -26px rgba(139, 120, 240, .35); }
+.shot-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shot-open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.shot-wide .shot-open img { aspect-ratio: 16 / 8.5; }
+.shot-zoom {
+  position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  background: rgba(11, 14, 20, .78); border: 1px solid var(--border-strong); color: #e8e4ff; font-size: 16px; opacity: 0; transition: opacity .2s;
+}
+.shot-open:hover .shot-zoom, .shot-open:focus-visible .shot-zoom { opacity: 1; }
+@media (hover: none) { .shot-zoom { opacity: 1; } }
+.shot figcaption { display: grid; gap: 3px; padding: 0 4px; }
+.shot figcaption strong { font-size: 15.5px; }
+.shot figcaption span { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.shot-dialog {
+  width: min(1500px, 96vw); max-height: 94vh; padding: 0; border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden;
+  background: #0b0e14; color: var(--text); box-shadow: 0 40px 120px rgba(0, 0, 0, .7);
+}
+.shot-dialog::backdrop { background: rgba(5, 7, 12, .82); backdrop-filter: blur(6px); }
+.shot-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 18px; border-bottom: 1px solid var(--border); }
+.shot-dialog-bar p { margin: 0; font-weight: 700; }
+.shot-close { all: unset; cursor: pointer; padding: 9px 16px; border-radius: 9px; font-weight: 600; background: rgba(255, 255, 255, .07); border: 1px solid var(--border-strong); }
+.shot-close:hover { background: rgba(255, 255, 255, .12); }
+.shot-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shot-dialog img { display: block; width: 100%; height: auto; max-height: calc(94vh - 60px); object-fit: contain; background: #0d1018; }
+@media (max-width: 980px) { .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .shots-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .shot-wide { grid-column: auto; }
+  .shot-wide .shot-open img { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) { .shot-open, .shot-open:hover { transition: none; transform: none; } }
+
+/* Phone screenshots: two portrait pictures side by side */
+.phone-row { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 28px; justify-content: center; margin-top: 44px; }
+.shot-phone .shot-open { border-radius: 26px; }
+.shot-phone .shot-open img { aspect-ratio: 780 / 1688; object-position: top center; }
+@media (max-width: 640px) { .phone-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .shot-phone figcaption span { display: none; } }
