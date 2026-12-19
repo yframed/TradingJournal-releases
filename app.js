@@ -1,4 +1,4 @@
-const FALLBACK_VERSION = '1.1.72';
+const FALLBACK_VERSION = '1.1.73';
 const REPO = 'yframed/TradingJournal-releases';
 const LATEST_PAGE = `https://github.com/${REPO}/releases/latest`;
 const FALLBACK_EXE = `https://github.com/${REPO}/releases/download/installer/TradingJournal-Installer.exe`;
