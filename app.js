@@ -253,13 +253,7 @@ const ES_TEXT = {
   'nav.analysis': 'Análisis',
   'nav.privacy': 'Privacidad',
   'nav.download': 'Descargar',
-  'hero.pill': 'Windows y iPhone · Bóveda privada sin conexión',
-  'hero.title': 'Descubre el verdadero motivo detrás de cada ganancia y pérdida.',
-  'hero.lead':
-    'TradingJournal convierte tus ejecuciones en operaciones completas de apertura y cierre, analiza cada entrada y salida en gráficos multitemporales sin sesgo retrospectivo, detecta el FOMO antes de que se repita y califica tu ejecución según tus propias reglas.',
   'cta.download': 'Descargar para Windows',
-  'hero.explore': 'Explorar el flujo',
-  'hero.sub': 'App gratuita para computadora · Sin cuenta ni suscripciones · Tus datos nunca salen de tu red local',
   'preview.tab.chart': 'Gráfico',
   'preview.tab.fomo': 'Control FOMO',
   'preview.tab.playbook': 'Playbook',
@@ -285,61 +279,9 @@ const ES_TEXT = {
   'pb.lbl.win': 'Mejor ventana',
   'pb.lbl.trap': 'Trampa común',
   'wf.eyebrow': 'Cómo funciona',
-  'wf.title': 'De ejecuciones sin procesar a análisis claro en segundos',
-  'wf.sub': 'Haz clic en cada etapa para ver cómo TradingJournal procesa cada sesión automáticamente.',
-  'wf.s1.title': 'Sincroniza o suelta archivos',
-  'wf.s1.sub': 'API de Schwab y CSVs',
-  'wf.s2.title': 'Reconstruye el contexto',
-  'wf.s2.sub': 'Verdad con velas cerradas',
-  'wf.s3.title': 'Puntúa FOMO y califica',
-  'wf.s3.sub': 'Tus reglas, sin conjeturas',
-  'wf.s4.title': 'Detecta qué funciona',
-  'wf.s4.sub': 'Revisión semanal clara',
   'wf.stat.lbl': 'Importado y emparejado',
-  'feat.eyebrow': 'Capacidades',
-  'feat.title': 'Diseñado para traders disciplinados de acciones y opciones',
-  'feat.sub': 'Rapidez nativa en computadora, análisis útil y cero cuotas mensuales ni dependencia de la nube.',
-  'feat.1.title': 'Schwab e importación CSV',
-  'feat.1.body':
-    'Sincroniza ejecuciones y saldo en vivo automáticamente con tu app de Schwab de solo lectura, o arrastra CSVs de bróker y estados de cuenta con división multipata integrada.',
-  'feat.2.title': 'Revisión de 2m a semanal',
-  'feat.2.body':
-    'Inspecciona entradas y salidas en ocho temporalidades con Bandas de Bollinger, VWAP, niveles clave de soporte/resistencia y patrones de velas evaluados estrictamente en la entrada.',
-  'feat.3.title': 'Calificación justa de reglas (A+ a F)',
-  'feat.3.body':
-    'Calificación equilibrada con crédito parcial cuando casi cumples: combina criterios técnicos, de riesgo y de FOMO automáticos con tu propia lista de reglas.',
-  'feat.4.title': 'Playbook y análisis semanal',
-  'feat.4.body':
-    'Da seguimiento a setups de Ruptura, Retroceso, Reversión, Gap y continuación, Resultados, Rango, Tendencia y Rueda mientras destaca tus mejores operaciones y rachas.',
-  'feat.5.title': 'App de iPhone por Wi-Fi',
-  'feat.5.body':
-    'Agrega TradingJournal a la pantalla de inicio de tu iPhone para revisar gráficos y notas en cualquier lugar, sincronizando de forma privada por tu red Wi-Fi sin servidores externos.',
-  'feat.6.title': 'English y Español',
-  'feat.6.body':
-    'Alterna al instante entre inglés y español moderno y natural cuando quieras, manteniendo intactos los tickers, el horario del Este (ET) y tus notas personales.',
-  'an.eyebrow': 'Análisis y claridad',
-  'an.title': 'No confundas una racha de suerte con un proceso repetible',
-  'an.sub':
-    'Diagnósticos claros tras cada operación y tendencias alentadoras para saber en qué apoyarte y qué pulir.',
-  'an.1.title': 'Diagnóstico de FOMO y persecución',
-  'an.1.body':
-    'Detecta entradas demasiado alejadas de las medias móviles, tardías respecto al rango diario, con picos de volumen clímax, frente a resistencia clave o con tamaño elevado tras una pérdida. Cada umbral es personalizable.',
-  'an.2.title': 'Línea de tiempo y captura del movimiento',
-  'an.2.body':
-    'Sigue paso a paso cómo evolucionó la operación: ganancia máxima favorable, peor drawdown, niveles recuperados o rechazados mientras mantenías y qué porcentaje del movimiento capturaste.',
   'sec.eyebrow': 'Privacidad primero',
-  'sec.title': 'Cifrado en tu disco. Invisible para todos los demás.',
-  'sec.sub': 'Construido desde cero para que tu historial de trading sea estrictamente tuyo.',
-  'sec.1.title': 'Bóveda cifrada con PIN',
-  'sec.1.body':
-    'Todas tus operaciones, notas, precios almacenados y credenciales se protegen con cifrado robusto derivado de tu PIN y bloqueo automático por inactividad.',
-  'sec.2.title': 'Cero telemetría ni cuentas',
-  'sec.2.body':
-    'Sin registros, sin rastreadores y sin analíticas de terceros. Exporta copias de seguridad cifradas portátiles en cualquier momento y restáuralas en otra computadora.',
   'dl.eyebrow': 'App para Windows',
-  'dl.title': '¿Listo para llevar tu diario con claridad?',
-  'dl.lead':
-    'Instalación gratuita por usuario con actualizaciones automáticas y conservación total de tus datos en cada mejora.',
   'dl.zip': 'ZIP portátil',
   'dl.tab.terminal': 'Instalación fluida por terminal',
   'dl.tab.browser': 'Consejo de descarga directa',
@@ -353,33 +295,7 @@ const ES_TEXT = {
   'gate.submit': 'Desbloquear descarga',
   'a11y.skip': 'Saltar al contenido',
   "shots.phones": "La app para iPhone",
-  "shot.dashboard.t": "Tus cifras",
-  "shot.dashboard.c": "P&L, tasa de acierto y notas de un vistazo.",
-  "shot.dashboard.alt": "Tarjetas del panel con saldo, P&L neto, tasa de acierto, nota media y entradas por FOMO.",
-  "shot.trade-analysis.t": "Cada operación, calificada",
-  "shot.trade-analysis.c": "Entrada, salida y revisión de FOMO sobre el gráfico.",
-  "shot.trade-analysis.alt": "Gráfico de velas con marcas de entrada y salida y un veredicto: sin lateralización, bandas abiertas, en la banda inferior y sin FOMO.",
-  "shot.calendar.t": "Calendario",
-  "shot.calendar.c": "Cada día en verde o rojo.",
-  "shot.calendar.alt": "Calendario donde cada día de trading se sombrea en verde o rojo con su ganancia o pérdida.",
-  "shot.analysis.t": "Repaso semanal",
-  "shot.analysis.c": "Qué funciona y qué corregir.",
-  "shot.analysis.alt": "Un resumen semanal breve con ganancia realizada, tasa de acierto y nota de reglas frente al periodo anterior.",
-  "shot.before-after.t": "Antes y después",
-  "shot.before-after.c": "Mira si el diario te ayuda.",
-  "shot.before-after.alt": "Ganancia y pérdida antes y después de empezar el diario, con un gráfico y las primeras filas de una tabla de métricas.",
-  "shot.dashboard-light.t": "Claro u oscuro",
-  "shot.dashboard-light.c": "Sigue a Windows, o tú eliges.",
-  "shot.dashboard-light.alt": "Las tarjetas del panel con el tema claro.",
-  "shot.phone-dashboard.t": "En tu iPhone",
-  "shot.phone-dashboard.c": "Sincronizado desde tu PC por el Wi-Fi de casa.",
-  "shot.phone-dashboard.alt": "Tarjetas del panel en una pantalla del tamaño de un iPhone.",
-  "shot.phone-trade.t": "Operaciones, donde sea",
-  "shot.phone-trade.c": "Calificación y detalles, incluso sin conexión.",
-  "shot.phone-trade.alt": "Una operación en una pantalla del tamaño de un iPhone con su calificación y detalles.",
   "shots.eyebrow": "Míralo en acción",
-  "shots.title": "La app real, con datos de ejemplo",
-  "shots.sub": "Primeros planos de la app real, con datos de ejemplo inventados. Pulsa una para ampliarla.",
   "shots.close": "Cerrar",
   "nav.screens": "Capturas",
   'cta.mobile': 'Cómo tenerla en el iPhone',
@@ -394,7 +310,85 @@ const ES_TEXT = {
   'mget.s4.title': 'Ábrela y conéctala',
   'mget.s4.body': 'Elige un PIN para el teléfono y escribe tu frase de sincronización. Tus operaciones se sincronizan por tu Wi-Fi de casa y siguen disponibles sin conexión.',
   'mget.note': 'Hecha para iPhone y Safari. Tu diario nunca sale de tu propia red.',
-  'footer.brand': 'TradingJournal · Diario local de opciones y acciones',
+  'nav.iphone': 'iPhone',
+  'shots.sub': 'Todas las imágenes son de la app actual con operaciones inventadas. Pulsa una para ampliarla.',
+  'shot.dashboard.alt': 'El panel: saldo de la cuenta, P&L neto, tasa de acierto, calificación media y gráficos.',
+  'shot.dashboard.t': 'Panel',
+  'shot.trade.alt': 'Una operación con calificación A+, sus detalles, un veredicto y un gráfico de velas con la entrada y la salida.',
+  'shot.trade.t': 'Cada operación, calificada',
+  'shot.analysis.alt': 'Un repaso breve de los últimos 30 días con las cifras clave frente al período anterior.',
+  'shot.analysis.t': 'Análisis',
+  'shot.calendar.alt': 'Un calendario mensual con los días de trading en verde o rojo y su ganancia o pérdida.',
+  'shot.calendar.t': 'Calendario',
+  'shot.lessons.alt': 'Una página de diario con una reflexión breve y las entradas anteriores debajo.',
+  'shot.lessons.t': 'Lecciones',
+  'shot.dashboard-light.alt': 'El panel con el tema claro.',
+  'shot.dashboard-light.t': 'Claro u oscuro',
+  'shot.dashboard-light.c': 'Sigue a Windows, o tú eliges.',
+  'ip.eyebrow': 'App para iPhone',
+  'ip.1.t': 'Sincroniza por tu propio Wi-Fi',
+  'ip.1.b': 'Directo de tu PC al teléfono y cifrado. Sin nube de por medio.',
+  'ip.2.t': 'Funciona fuera de casa',
+  'ip.2.b': 'Las últimas operaciones sincronizadas quedan en el teléfono, protegidas con su propio PIN.',
+  'ip.3.t': 'Escribe donde estés',
+  'ip.3.b': 'Las notas y lecciones que añades en el teléfono vuelven a tu PC en la siguiente sincronización.',
+  'shot.phone-dashboard.alt': 'El panel en un iPhone, con la barra de cristal abajo.',
+  'shot.phone-calendar.alt': 'El calendario en un iPhone: días en verde y rojo, con el resultado del día elegido debajo.',
+  'shot.phone-trade.alt': 'Una operación calificada en un iPhone.',
+  'hero.pill': 'Hecho para traders de opciones. Gratis, en Windows y iPhone.',
+  'hero.title': '¿Buena operación o solo tuviste suerte?',
+  'hero.lead': 'La call 0DTE que perseguiste también puede pagar. Así sobreviven los malos hábitos. TradingJournal mira el gráfico tal como estaba cuando pulsaste comprar y te dice si era tu setup, puro FOMO o una regla que volviste a romper.',
+  'hero.explore': 'Mira cómo funciona',
+  'hero.sub': 'Sin cuenta ni suscripción. Tus operaciones quedan cifradas en tus propios dispositivos.',
+  'wf.title': 'Cierra la plataforma. Suelta el archivo. Mira qué hiciste.',
+  'wf.sub': 'Nada de escribir contratos a mano tras una sesión larga. Pulsa un paso para ver qué pasa con tus operaciones.',
+  'wf.s1.title': 'Trae tus ejecuciones',
+  'wf.s1.sub': 'Calls, puts, spreads',
+  'wf.s2.title': 'Vuelve al momento del clic',
+  'wf.s2.sub': 'El gráfico como estaba',
+  'wf.s3.title': 'Recibe una nota sincera',
+  'wf.s3.sub': 'Tus reglas, no tu P&L',
+  'wf.s4.title': 'Encuentra la fuga',
+  'wf.s4.sub': 'Lo que te sigue costando',
+  'shots.title': 'Lo que ves después del cierre',
+  'shot.dashboard.c': 'Saldo, P&L y tasa de acierto, junto al número que importa: cuántas veces seguiste tus reglas.',
+  'shot.trade.c': 'Tu entrada y salida en el gráfico del subyacente, y por qué el contrato recibió esa nota.',
+  'shot.analysis.c': '¿Cortas tarde las pérdidas? ¿Subes el tamaño? Te lo dice claro y te enseña las operaciones.',
+  'shot.calendar.c': 'Detecta el viernes en que devolviste toda la semana.',
+  'shot.lessons.c': 'Por qué entraste, cómo te sentiste dentro y qué harás mañana.',
+  'ip.title': 'Repasa la operación mientras aún duele',
+  'ip.sub': 'Lejos del escritorio es cuando eres más sincero. Abre las operaciones de hoy en el sofá, mira esa entrada otra vez y escribe la nota que frente a la pantalla te saltarías.',
+  'feat.eyebrow': 'Para traders de opciones',
+  'feat.title': 'Sabe lo que es un contrato',
+  'feat.sub': 'La mayoría de los diarios trata una opción como una acción con un símbolo raro. Este parte del contrato. También sirve para acciones.',
+  'feat.1.title': 'Spreads, patas y vencimientos',
+  'feat.1.body': 'Verticales, strangles, mariposas y cóndores se separan en sus patas. Las entradas y salidas parciales se emparejan, y los contratos que vencen se cierran el día del vencimiento, aunque tu bróker no envíe la fila de cierre.',
+  'feat.2.title': 'El gráfico detrás del contrato',
+  'feat.2.body': 'Tu entrada marcada en el subyacente, de 2 minutos a semanal, con Bandas de Bollinger, VWAP, niveles clave y patrones de velas. Solo cuentan las velas ya cerradas en ese momento. Sin ver el futuro.',
+  'feat.3.title': 'Una nota que ignora el P&L',
+  'feat.3.body': 'Una operación en rojo que siguió el plan puede ser una A. Una ganadora con suerte puede ser una D. Tú pones las reglas y su peso, y quedarte cerca también suma puntos.',
+  'feat.4.title': 'Descubre qué setup te paga',
+  'feat.4.body': 'Etiqueta rupturas, retrocesos, reversiones o la rueda y mira los resultados reales de cada uno. Haz más de lo que funciona y deja el que solo crees que funciona.',
+  'feat.5.title': 'Lo que el gráfico no muestra',
+  'feat.5.body': '¿Aburrido a mediodía? ¿Aguantando con esperanza? Escríbelo en Lecciones y reléelo por semana, junto a lo que dejó el día.',
+  'feat.6.title': 'Funciona con el archivo de tu bróker',
+  'feat.6.body': 'Schwab, thinkorswim, Interactive Brokers, tastytrade, Robinhood, Fidelity, E*TRADE y Webull, o tu propia app de la API de Schwab. Importar dos veces el mismo archivo nunca duplica una operación. En español e inglés.',
+  'an.eyebrow': 'Control de FOMO',
+  'an.title': 'Ya sabes cuál. Tercera vela verde, tamaño completo.',
+  'an.sub': 'Cambia entre una entrada limpia y una perseguida y mira qué te diría el diario. Operaciones inventadas.',
+  'an.1.title': 'Detecta la persecución',
+  'an.1.body': 'Comprar lejos de la media, en lo alto del rango del día, contra una resistencia o con más contratos justo tras una pérdida. Tú decides lo estricto que es.',
+  'an.2.title': 'Un segundo intento no es venganza',
+  'an.2.body': '¿Te sacó el stop y volviste a entrar? Si tu setup se había confirmado otra vez antes del clic, cuenta como un nuevo intento, no como tilt. Si no, también lo verás.',
+  'sec.title': 'Nadie más tiene que ver tu cuenta',
+  'sec.sub': 'Ni nosotros, ni una nube, ni el equipo de marketing de tu bróker.',
+  'sec.1.title': 'Protegido con tu PIN',
+  'sec.1.body': 'Las operaciones, notas y claves del bróker se cifran en tu PC y se bloquean solas cuando te alejas.',
+  'sec.2.title': 'Sin registro ni rastreo',
+  'sec.2.body': 'No hay cuenta que crear y nada envía informes. Guarda tus propias copias cifradas y llévalas a otra PC cuando quieras.',
+  'dl.title': 'Haz el repaso antes de la próxima apertura',
+  'dl.lead': 'Instálala, suelta el archivo del mes pasado y mira tus cinco mayores pérdidas. Se actualiza sola y tu diario se queda como está.',
+  'footer.brand': 'TradingJournal · El diario privado para traders de opciones',
 };
 
 const ES_HTML = {
@@ -455,7 +449,7 @@ const CHART_SAMPLES = {
       checks: [
         { cls: 'pos', text: 'Closed candle confirmed above prior day high' },
         { cls: 'pos', text: 'Bollinger Bands expanding (+34% above 20-bar low)' },
-        { cls: 'pos', text: 'Captured 82% of the post-entry extension' },
+        { cls: 'pos', text: 'Took 82% of the move after entry' },
       ],
     },
     es: {
@@ -466,7 +460,7 @@ const CHART_SAMPLES = {
       checks: [
         { cls: 'pos', text: 'Vela cerrada confirmada sobre el máximo del día anterior' },
         { cls: 'pos', text: 'Bandas de Bollinger ensanchándose (+34% sobre mínimo de 20 velas)' },
-        { cls: 'pos', text: 'Capturó el 82% de la extensión posterior a la entrada' },
+        { cls: 'pos', text: 'Tomó el 82% del movimiento tras la entrada' },
       ],
     },
   },
@@ -532,9 +526,9 @@ const FOMO_DATA = {
     barWidth: '14%',
     barHigh: false,
     en: {
-      title: 'Disciplined Pullback Entry',
+      title: 'Waited for the pullback',
       tag: 'Low Risk',
-      note: 'Entered within 0.4 ATR of the 5m 20 EMA after a 2-bar rest, risking normal size.',
+      note: 'Let the first push go, bought calls when price came back to the 20 EMA, usual number of contracts.',
       checks: [
         { cls: 'pos', text: 'Distance from 5m 20 EMA: normal (+0.4 ATR)' },
         { cls: 'pos', text: 'No climax volume exhaustion spike at entry' },
@@ -542,9 +536,9 @@ const FOMO_DATA = {
       ],
     },
     es: {
-      title: 'Entrada disciplinada en retroceso',
+      title: 'Esperó el retroceso',
       tag: 'Riesgo bajo',
-      note: 'Entró dentro de 0.4 ATR respecto a la EMA 20 de 5m tras una pausa de 2 velas, con tamaño normal.',
+      note: 'Dejó pasar el primer impulso y compró calls cuando el precio volvió a la EMA 20, con sus contratos de siempre.',
       checks: [
         { cls: 'pos', text: 'Distancia respecto a la EMA 20 de 5m: normal (+0.4 ATR)' },
         { cls: 'pos', text: 'Sin pico clímax de agotamiento de volumen al entrar' },
@@ -559,22 +553,22 @@ const FOMO_DATA = {
     barWidth: '82%',
     barHigh: true,
     en: {
-      title: 'Chased Green Candle After Loss',
+      title: 'Chased it right after a loss',
       tag: 'High FOMO',
-      note: 'Entered 4 minutes after a losing trade into extended resistance with 1.8x normal contracts.',
+      note: 'Four minutes after a red trade, bought calls into resistance with almost double the contracts.',
       checks: [
         { cls: 'warn', text: 'Stretched +1.9 ATR above the 5m 20 EMA on bar 5' },
-        { cls: 'warn', text: 'Revenge-sized (+80% contracts right after a red trade)' },
+        { cls: 'warn', text: 'Sized up 80% right after a red trade' },
         { cls: 'warn', text: 'Entered directly underneath prior day high' },
       ],
     },
     es: {
-      title: 'Persiguió vela verde tras pérdida',
+      title: 'Persiguió justo tras una pérdida',
       tag: 'FOMO alto',
-      note: 'Entró 4 minutos después de una operación perdedora frente a resistencia extendida con 1.8x los contratos habituales.',
+      note: 'Cuatro minutos tras una operación en rojo, compró calls contra la resistencia con casi el doble de contratos.',
       checks: [
         { cls: 'warn', text: 'Extendido +1.9 ATR sobre la EMA 20 de 5m en la quinta vela' },
-        { cls: 'warn', text: 'Tamaño de venganza (+80% contratos justo tras una pérdida)' },
+        { cls: 'warn', text: 'Subió el tamaño un 80% justo tras una pérdida' },
         { cls: 'warn', text: 'Entró directamente debajo del máximo del día anterior' },
       ],
     },
@@ -657,110 +651,110 @@ const PLAYBOOK_DATA = {
 };
 
 const WORKFLOW_DATA = {
-  import: {
-    en: {
-      pill: 'Automatic Import',
-      heading: 'Pull fills straight from Schwab or drop statement exports',
-      body: 'Multi-leg spreads, rolled contracts, and partial scale-outs are matched into clean round-trip trades automatically — along with live account balance tracking.',
-      bullets: [
-        'Supports Schwab Developer sync, Transactions CSV, and thinkorswim statements',
-        'Splits verticals, condors, and multi-leg fills cleanly into individual legs',
-        'Preserves every historical trade even when you import fresh weeks',
+  "import": {
+    "en": {
+      "pill": "Import",
+      "heading": "Your contracts, already sorted out",
+      "body": "Drop in your broker’s file or connect your own Schwab API app. Every buy and sell is matched into one trade per contract, with fees, hold time and what you really made.",
+      "bullets": [
+        "Spreads and condors are split into their legs",
+        "Adding, trimming and rolling are matched to the right contract",
+        "Expired worthless? Closed on expiration day for you"
       ],
-      stat: '100%',
-      statSub: 'Round-trips rebuilt with entry, exits, fees, and hold duration',
+      "stat": "4 legs",
+      "statSub": "An iron condor arrives as four matched legs, not four loose rows"
     },
-    es: {
-      pill: 'Importación automática',
-      heading: 'Trae tus ejecuciones directo de Schwab o suelta tus extractos',
-      body: 'Spreads multipata, contratos rolados y salidas parciales se emparejan automáticamente en operaciones completas, junto con el seguimiento real del saldo de tu cuenta.',
-      bullets: [
-        'Compatible con sincronización API de Schwab, CSV Transactions y estados de cuenta de thinkorswim',
-        'Divide verticales, cóndores y órdenes multipata en sus patas individuales',
-        'Conserva cada operación histórica incluso cuando importas nuevas semanas',
+    "es": {
+      "pill": "Importar",
+      "heading": "Tus contratos, ya ordenados",
+      "body": "Suelta el archivo de tu bróker o conecta tu propia app de la API de Schwab. Cada compra y venta se une en una operación por contrato, con comisiones, duración y lo que ganaste de verdad.",
+      "bullets": [
+        "Los spreads y cóndores se separan en sus patas",
+        "Añadir, reducir y rolar se asigna al contrato correcto",
+        "¿Venció sin valor? Se cierra solo el día del vencimiento"
       ],
-      stat: '100%',
-      statSub: 'Operaciones reconstruidas con entrada, salidas, comisiones y duración',
-    },
+      "stat": "4 patas",
+      "statSub": "Un iron condor llega como cuatro patas emparejadas, no como cuatro filas sueltas"
+    }
   },
-  chart: {
-    en: {
-      pill: 'Zero Hindsight Bias',
-      heading: 'Every chart indicator is evaluated strictly at entry time',
-      body: 'Instead of judging a setup using candles that appeared later, TradingJournal freezes price action on closed bars right before your fill across 2m to weekly views.',
-      bullets: [
-        'Bollinger Bands, VWAP, moving averages, and key multi-day support/resistance',
-        'Candle pattern detection across lower and higher timeframes simultaneously',
-        'Play-by-play timeline showing max gain, drawdown, and exit capture',
+  "chart": {
+    "en": {
+      "pill": "No hindsight",
+      "heading": "Back to the second you clicked",
+      "body": "Everything looks obvious at 4 pm. So the journal only looks at candles that had closed before your fill, on the underlying, from the 2-minute to the weekly.",
+      "bullets": [
+        "Were the bands opening, or were you buying the middle of a range?",
+        "Which level was right above your entry?",
+        "How much of the move did you take, and how much did you give back?"
       ],
-      stat: '8',
-      statSub: 'Timeframes analyzed simultaneously from 2-minute scalps to weekly swings',
+      "stat": "2m to W",
+      "statSub": "The same entry seen from a scalp up to the weekly trend"
     },
-    es: {
-      pill: 'Sin sesgo retrospectivo',
-      heading: 'Cada indicador del gráfico se evalúa justo en el momento de entrada',
-      body: 'En lugar de juzgar un setup usando velas que aparecieron después, TradingJournal congela la acción del precio en velas cerradas previas a tu ejecución, de 2m a semanal.',
-      bullets: [
-        'Bandas de Bollinger, VWAP, medias móviles y soportes o resistencias clave de varios días',
-        'Detección de patrones de velas en temporalidades bajas y altas al mismo tiempo',
-        'Línea de tiempo detallada con ganancia máxima, drawdown y porcentaje capturado',
+    "es": {
+      "pill": "Sin ver el futuro",
+      "heading": "De vuelta al segundo del clic",
+      "body": "A las 4 de la tarde todo parece obvio. Por eso el diario solo mira velas cerradas antes de tu ejecución, en el subyacente, de 2 minutos a semanal.",
+      "bullets": [
+        "¿Se abrían las bandas o comprabas en mitad de un rango?",
+        "¿Qué nivel tenías justo encima de la entrada?",
+        "¿Cuánto del movimiento tomaste y cuánto devolviste?"
       ],
-      stat: '8',
-      statSub: 'Temporalidades analizadas a la vez, desde scalps de 2m hasta swings semanales',
-    },
+      "stat": "2m a S",
+      "statSub": "La misma entrada, desde un scalp hasta la tendencia semanal"
+    }
   },
-  grade: {
-    en: {
-      pill: 'Transparent Scoring',
-      heading: 'Fair A+ to F grades paired with FOMO chasing protection',
-      body: 'Near misses receive partial credit instead of harsh cliff drops, so good execution shows clearly alongside areas worth tightening up.',
-      bullets: [
-        'Combines technical setup rules, risk % of account, R-multiple, and manual checks',
-        'Flags extended chasing, revenge sizing, and resistance entries immediately',
-        'Every threshold and weight stays completely editable in Settings',
+  "grade": {
+    "en": {
+      "pill": "Grading",
+      "heading": "Graded on the decision, not the result",
+      "body": "You write the rules: wait for the close, risk no more than 2%, no entries in chop. Each trade gets an A+ to F on how well it stuck to them.",
+      "bullets": [
+        "A winner that broke your rules still gets a bad grade",
+        "Almost there earns part of the points",
+        "FOMO is scored apart, so you see the chase even when it paid"
       ],
-      stat: '0–100',
-      statSub: 'Live FOMO pressure score calibrated to your personal risk rules',
+      "stat": "A+ to F",
+      "statSub": "One letter per trade, and the rule that cost you points"
     },
-    es: {
-      pill: 'Puntuación transparente',
-      heading: 'Calificaciones justas de A+ a F con protección frente al FOMO',
-      body: 'Los casi cumplimientos reciben crédito parcial en lugar de caídas bruscas, para que tu buena ejecución brille junto a los detalles por pulir.',
-      bullets: [
-        'Combina reglas técnicas del setup, % de riesgo de la cuenta, múltiplo R y puntos manuales',
-        'Detecta al instante entradas perseguidas, tamaño por venganza o compras bajo resistencia',
-        'Cada umbral y peso sigue siendo completamente editable en Configuración',
+    "es": {
+      "pill": "Calificación",
+      "heading": "Se califica la decisión, no el resultado",
+      "body": "Tú escribes las reglas: esperar al cierre, no arriesgar más del 2%, nada de entrar en lateral. Cada operación recibe de A+ a F según cuánto las respetó.",
+      "bullets": [
+        "Una ganadora que rompió tus reglas saca mala nota",
+        "Quedarte cerca suma parte de los puntos",
+        "El FOMO se puntúa aparte, para que lo veas aunque haya pagado"
       ],
-      stat: '0–100',
-      statSub: 'Índice en vivo de presión FOMO calibrado a tus reglas personales de riesgo',
-    },
+      "stat": "A+ a F",
+      "statSub": "Una letra por operación y la regla que te quitó puntos"
+    }
   },
-  coach: {
-    en: {
-      pill: 'Actionable Analysis',
-      heading: 'See what is actually improving week over week',
-      body: 'Compare recent performance against prior weeks with spotlighted Good Trades, Overall Wins, and calm suggestions — without noisy red alarm banners.',
-      bullets: [
-        'Recognizes when disciplined risk-taking is paying off cleanly',
-        'Tracks performance per Playbook setup so winners stand out fast',
-        'Syncs privately over home Wi-Fi to your iPhone for review anywhere',
+  "coach": {
+    "en": {
+      "pill": "Review",
+      "heading": "One thing to fix this week",
+      "body": "It compares this stretch with the one before and says what changed, like “losers stayed open 40 minutes, winners 22”. Then it opens those trades for you.",
+      "bullets": [
+        "Holding losers, oversizing and overtrading called out plainly",
+        "Results for each setup, so you know where your money comes from",
+        "Read it on your iPhone away from the desk"
       ],
-      stat: 'Wi-Fi',
-      statSub: 'End-to-end encrypted desktop-to-iPhone sync with zero cloud accounts',
+      "stat": "1 click",
+      "statSub": "From “you cut losers late” to the trades where you did"
     },
-    es: {
-      pill: 'Análisis accionable',
-      heading: 'Observa qué está mejorando semana tras semana',
-      body: 'Compara tu rendimiento reciente frente a semanas anteriores con Buenas operaciones destacadas, Victorias generales y sugerencias serenas, sin alertas rojas estridentes.',
-      bullets: [
-        'Reconoce cuando asumir riesgo disciplinado te está dando resultados sólidos',
-        'Mide el rendimiento por cada setup del Playbook para detectar tus fortalezas rápido',
-        'Sincroniza por tu Wi-Fi local cifrado de extremo a extremo con tu iPhone sin cuentas en la nube',
+    "es": {
+      "pill": "Repaso",
+      "heading": "Una cosa que corregir esta semana",
+      "body": "Compara este tramo con el anterior y te dice qué cambió, por ejemplo: “las perdedoras duraron 40 minutos y las ganadoras 22”. Y te abre esas operaciones.",
+      "bullets": [
+        "Aguantar pérdidas, pasarte de tamaño y operar de más, dicho claro",
+        "Resultados por setup, para saber de dónde sale tu dinero",
+        "Léelo en tu iPhone lejos del escritorio"
       ],
-      stat: 'Wi-Fi',
-      statSub: 'Sincronización cifrada computadora-iPhone por Wi-Fi sin cuentas en la nube',
-    },
-  },
+      "stat": "1 clic",
+      "statSub": "De “cortas tarde las pérdidas” a las operaciones donde pasó"
+    }
+  }
 };
 
 function detectInitialLang() {

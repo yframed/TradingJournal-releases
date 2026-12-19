@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TradingJournal — Options &amp; Stock Trading Journal</title>
+    <title>TradingJournal: the options trading journal that checks your entries</title>
     <meta
       name="description"
-      content="Local-first options and stock trading journal. Imports fills from Schwab &amp; thinkorswim, analyzes entries on multi-timeframe charts without hindsight bias, flags FOMO, grades your rules, and syncs privately to iPhone."
+      content="A free, private journal for options traders. Rebuilds your calls, puts and spreads from your broker’s file, checks each entry on the chart as it looked when you clicked, flags FOMO and grades you on your own rules."
     />
     <meta name="site-lock" content="bb0911b71162e25eefefab6dd4c8bc063f06a90ab82e57e39b94757c593a2303" />
     <meta name="robots" content="noindex" />
@@ -66,6 +66,7 @@
         <nav class="nav" data-i18n-aria="nav.aria" aria-label="Primary navigation">
           <a class="hide-sm" href="#workflow" data-i18n="nav.workflow">Workflow</a>
           <a class="hide-sm" href="#screens" data-i18n="nav.screens">Screens</a>
+          <a class="hide-sm" href="#iphone" data-i18n="nav.iphone">iPhone</a>
           <a class="hide-sm" href="#features" data-i18n="nav.features">Features</a>
           <a class="hide-sm" href="#analysis" data-i18n="nav.analysis">Analysis</a>
           <a class="hide-sm" href="#security" data-i18n="nav.privacy">Privacy</a>
@@ -83,14 +84,10 @@
         <div class="hero-copy reveal">
           <span class="pill">
             <span class="dot" aria-hidden="true"></span>
-            <span data-i18n="hero.pill">Windows &amp; iPhone · Private Offline Vault</span>
+            <span data-i18n="hero.pill">Built for options traders. Free, on Windows and iPhone.</span>
           </span>
-          <h1 data-i18n="hero.title">See the real reason behind every win and loss.</h1>
-          <p class="lead" data-i18n="hero.lead">
-            TradingJournal turns raw fills into structured round-trip trades, inspects every entry and exit across
-            multi-timeframe charts without hindsight bias, catches FOMO before it repeats, and grades execution
-            against your own rules.
-          </p>
+          <h1 data-i18n="hero.title">Good trade, or did you just get paid?</h1>
+          <p class="lead" data-i18n="hero.lead">The 0DTE call you chased can still print. That is how bad habits survive. TradingJournal looks at the chart as it was when you clicked buy and tells you whether it was your setup, plain FOMO, or a rule you broke again.</p>
           <div class="hero-actions">
             <a
               class="btn primary lg"
@@ -107,12 +104,234 @@
               <span data-i18n="cta.mobile">How to get it on iPhone</span>
             </a>
             <a class="btn ghost lg" href="#workflow">
-              <span data-i18n="hero.explore">Explore workflow</span>
+              <span data-i18n="hero.explore">See how it works</span>
             </a>
           </div>
-          <p class="hero-sub" data-i18n="hero.sub">Free desktop app · No account or subscription · Your data never leaves your home network</p>
+          <p class="hero-sub" data-i18n="hero.sub">No account, no subscription. Your trades stay encrypted on your own devices.</p>
         </div>
 
+        <div class="hero-stage reveal" style="--delay: 90ms">
+          <div class="app-window"><img src="./screens/dashboard.webp" width="2040" height="1275" data-i18n-alt="shot.dashboard.alt" alt="The dashboard: account balance, net P&L, win rate, average grade and charts." /></div>
+          <div class="device hero-phone"><img src="./screens/phone-calendar.webp" width="780" height="1688" data-i18n-alt="shot.phone-calendar.alt" alt="The calendar on an iPhone: green and red days, with the chosen day's result below." /></div>
+        </div>
+      </section>
+
+      <!-- Interactive 4-Step Workflow -->
+      <section class="wrap section" id="workflow">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="wf.eyebrow">How it flows</span>
+          <h2 data-i18n="wf.title">Close the platform. Drop the file. See what you did.</h2>
+          <p data-i18n="wf.sub">No typing in contracts by hand after a long session. Click a step to see what happens to your trades.</p>
+        </div>
+
+        <div class="workflow-shell card spotlight-card reveal">
+          <div class="workflow-steps" role="tablist" data-i18n-aria="wf.tablist" aria-label="Journal workflow steps">
+            <button type="button" class="wf-step is-active" role="tab" aria-selected="true" data-wf="import">
+              <span class="wf-num mono">01</span>
+              <div>
+                <strong data-i18n="wf.s1.title">Bring in your fills</strong>
+                <span data-i18n="wf.s1.sub">Calls, puts, spreads</span>
+              </div>
+            </button>
+            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="chart">
+              <span class="wf-num mono">02</span>
+              <div>
+                <strong data-i18n="wf.s2.title">Go back to the click</strong>
+                <span data-i18n="wf.s2.sub">The chart as it was</span>
+              </div>
+            </button>
+            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="grade">
+              <span class="wf-num mono">03</span>
+              <div>
+                <strong data-i18n="wf.s3.title">Get an honest grade</strong>
+                <span data-i18n="wf.s3.sub">Your rules, not your P&amp;L</span>
+              </div>
+            </button>
+            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="coach">
+              <span class="wf-num mono">04</span>
+              <div>
+                <strong data-i18n="wf.s4.title">Find the leak</strong>
+                <span data-i18n="wf.s4.sub">What keeps costing you</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="workflow-detail" id="wf-detail">
+            <div class="wf-copy">
+              <span class="badge purple" id="wf-pill">Import</span>
+              <h3 id="wf-heading">Your contracts, already sorted out</h3>
+              <p id="wf-body">Drop in your broker’s file or connect your own Schwab API app. Every buy and sell is matched into one trade per contract, with fees, hold time and what you really made.</p>
+              <ul class="wf-list" id="wf-bullets">
+                <li>Spreads and condors are split into their legs</li>
+                <li>Adding, trimming and rolling are matched to the right contract</li>
+                <li>Expired worthless? Closed on expiration day for you</li>
+              </ul>
+            </div>
+            <div class="wf-card-visual" aria-hidden="true" id="wf-visual">
+              <div class="wf-stat-box">
+                <span class="k-lbl" data-i18n="wf.stat.lbl">Imported &amp; Matched</span>
+                <div class="wf-big pos mono" id="wf-big-stat">4 legs</div>
+                <p id="wf-sub-stat">An iron condor arrives as four matched legs, not four loose rows</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <!-- Real screenshots of the app, made with the built-in sample data -->
+      <section class="wrap section" id="screens">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="shots.eyebrow">See it in action</span>
+          <h2 data-i18n="shots.title">What you see after the close</h2>
+          <p data-i18n="shots.sub">Every picture here is the current app with made-up trades. Click one to enlarge it.</p>
+        </div>
+        <div class="shots-grid">
+          <figure class="shot reveal" style="--delay: 0ms">
+            <button type="button" class="shot-open" data-shot="dashboard" aria-haspopup="dialog">
+              <img src="./screens/dashboard.webp" width="2040" height="1275" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard.alt" alt="The dashboard: account balance, net P&L, win rate, average grade and charts." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.dashboard.t">Dashboard</strong>
+              <span data-i18n="shot.dashboard.c">Account balance, P&amp;L and win rate, next to the number that matters: how often you followed your rules.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 40ms">
+            <button type="button" class="shot-open" data-shot="trade" aria-haspopup="dialog">
+              <img src="./screens/trade.webp" width="2040" height="1275" loading="lazy" decoding="async" data-i18n-alt="shot.trade.alt" alt="A trade graded A+ with its details, a verdict and a candlestick chart marking the entry and exit." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.trade.t">Every trade, graded</strong>
+              <span data-i18n="shot.trade.c">Your entry and exit on the underlying’s chart, and why the contract got the grade it did.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 80ms">
+            <button type="button" class="shot-open" data-shot="analysis" aria-haspopup="dialog">
+              <img src="./screens/analysis.webp" width="2040" height="1275" loading="lazy" decoding="async" data-i18n-alt="shot.analysis.alt" alt="A short written review of the last 30 days with key numbers compared with the period before." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.analysis.t">Analysis</strong>
+              <span data-i18n="shot.analysis.c">Are you cutting losers late? Sizing up? It says so in plain words, with the trades to prove it.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 120ms">
+            <button type="button" class="shot-open" data-shot="calendar" aria-haspopup="dialog">
+              <img src="./screens/calendar.webp" width="2040" height="1275" loading="lazy" decoding="async" data-i18n-alt="shot.calendar.alt" alt="A month calendar where trading days are green or red with their profit or loss." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.calendar.t">Calendar</strong>
+              <span data-i18n="shot.calendar.c">Spot the Friday you gave back the whole week.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 160ms">
+            <button type="button" class="shot-open" data-shot="lessons" aria-haspopup="dialog">
+              <img src="./screens/lessons.webp" width="2040" height="1275" loading="lazy" decoding="async" data-i18n-alt="shot.lessons.alt" alt="A daily journal page with a short reflection and past entries below it." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.lessons.t">Lessons</strong>
+              <span data-i18n="shot.lessons.c">Why you took it, how you felt holding it, and what you will do tomorrow.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--delay: 200ms">
+            <button type="button" class="shot-open" data-shot="dashboard-light" aria-haspopup="dialog">
+              <img src="./screens/dashboard-light.webp" width="2040" height="1275" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard-light.alt" alt="The dashboard in the light theme." />
+              <span class="shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot.dashboard-light.t">Light or dark</strong>
+              <span data-i18n="shot.dashboard-light.c">Follows Windows, or you choose.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap section iphone" id="iphone">
+        <div class="iphone-copy reveal">
+          <span class="eyebrow" data-i18n="ip.eyebrow">iPhone app</span>
+          <h2 data-i18n="ip.title">Review the trade while it still stings</h2>
+          <p data-i18n="ip.sub">Away from the desk is when you are most honest. Open today’s trades on the sofa, look at that entry again, and write the note you would skip at the screen.</p>
+          <ul class="iphone-points">
+            <li><strong data-i18n="ip.1.t">Syncs over your own Wi-Fi</strong><span data-i18n="ip.1.b">Straight from your PC to your phone, encrypted. No cloud in between.</span></li>
+            <li><strong data-i18n="ip.2.t">Works away from home</strong><span data-i18n="ip.2.b">Your last synced trades stay on the phone, behind their own PIN.</span></li>
+            <li><strong data-i18n="ip.3.t">Write where you are</strong><span data-i18n="ip.3.b">Notes and lessons you add on the phone go back to your PC at the next sync.</span></li>
+          </ul>
+        </div>
+        <div class="devices" role="group" data-i18n-aria="shots.phones" aria-label="The iPhone app">
+          <figure class="device device-back reveal">
+            <img src="./screens/phone-dashboard.webp" width="780" height="1688" loading="lazy" decoding="async" data-i18n-alt="shot.phone-dashboard.alt" alt="The dashboard on an iPhone, with the glass dock at the bottom." />
+          </figure>
+          <figure class="device reveal">
+            <img src="./screens/phone-calendar.webp" width="780" height="1688" loading="lazy" decoding="async" data-i18n-alt="shot.phone-calendar.alt" alt="The calendar on an iPhone: green and red days, with the chosen day's result below." />
+          </figure>
+          <figure class="device device-back reveal">
+            <img src="./screens/phone-trade.webp" width="780" height="1688" loading="lazy" decoding="async" data-i18n-alt="shot.phone-trade.alt" alt="A graded trade on an iPhone." />
+          </figure>
+        </div>
+      </section>
+
+      <dialog id="shot-dialog" class="shot-dialog" aria-labelledby="shot-title">
+        <div class="shot-dialog-bar">
+          <p id="shot-title"></p>
+          <button type="button" class="shot-close" id="shot-close" data-i18n="shots.close">Close</button>
+        </div>
+        <img id="shot-big" alt="" />
+      </dialog>
+
+      <section class="wrap section" id="features">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="feat.eyebrow">For options traders</span>
+          <h2 data-i18n="feat.title">It knows what a contract is</h2>
+          <p data-i18n="feat.sub">Most journals treat an option like a stock with a strange ticker. This one starts from the contract. Shares work too.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 15v2.6a2.4 2.4 0 0 0 2.4 2.4h10.2a2.4 2.4 0 0 0 2.4-2.4V15M12 4.8v10.4M8 11.4l4 3.8 4-3.8"/></svg></div>
+            <h3 data-i18n="feat.1.title">Spreads, legs and expirations</h3>
+            <p data-i18n="feat.1.body">Verticals, strangles, butterflies and condors are split into their legs. Scaling in and out is matched up, and contracts that expire are closed on expiration day, even if your broker never sends a closing row.</p>
+          </article>
+          <article class="card feat-card spotlight-card reveal" style="--delay: 60ms">
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 3v15"/><rect x="5.8" y="8" width="4.4" height="7.5" rx="1" fill="currentColor" fill-opacity=".18"/><rect x="13.8" y="6" width="4.4" height="8" rx="1" fill="currentColor" fill-opacity=".18"/></svg></div>
+            <h3 data-i18n="feat.2.title">The chart behind the contract</h3>
+            <p data-i18n="feat.2.body">Your entry marked on the underlying from 2 minutes to weekly, with Bollinger Bands, VWAP, key levels and candle patterns. Only candles that had closed by then count. No hindsight.</p>
+          </article>
+          <article class="card feat-card spotlight-card reveal" style="--delay: 120ms">
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.4"/><path d="M8.4 12.6l2.7 2.7 4.8-5.4"/></svg></div>
+            <h3 data-i18n="feat.3.title">A grade that ignores the P&amp;L</h3>
+            <p data-i18n="feat.3.body">A red trade that followed the plan can be an A. A lucky winner can be a D. You set the rules and their weight, and a near miss still earns part of the points.</p>
+          </article>
+          <article class="card feat-card spotlight-card reveal" style="--delay: 40ms">
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+            <h3 data-i18n="feat.4.title">Know which setup pays you</h3>
+            <p data-i18n="feat.4.body">Tag breakouts, pullbacks, reversals or the wheel, then see the real results for each. Trade more of what works and drop the one you only think works.</p>
+          </article>
+          <article class="card feat-card spotlight-card reveal" style="--delay: 100ms">
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.4 8V5.9a2.4 2.4 0 0 0-2.4-2.4H6.2a2.4 2.4 0 0 0-2.4 2.4v12.2a2.4 2.4 0 0 0 2.4 2.4H13a2.4 2.4 0 0 0 2.4-2.4M7.3 8h4.8M7.3 11.6h4.8M7.3 15.2h2.6"/><path d="M14.14 13.81L19.57 8.37A1.45 1.45 0 0 1 21.63 10.43L16.19 15.86L13.4 16.6Z"/></svg></div>
+            <h3 data-i18n="feat.5.title">The part the chart can’t show</h3>
+            <p data-i18n="feat.5.body">Bored at lunch? Holding and hoping? Write it down in Lessons and read it back by week, right beside what the day paid.</p>
+          </article>
+          <article class="card feat-card spotlight-card reveal" style="--delay: 160ms">
+            <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="2.1" fill="currentColor" stroke="none"/></svg></div>
+            <h3 data-i18n="feat.6.title">Works with your broker’s file</h3>
+            <p data-i18n="feat.6.body">Schwab, thinkorswim, Interactive Brokers, tastytrade, Robinhood, Fidelity, E*TRADE and Webull, or your own Schwab API app. Importing the same file twice never doubles a trade. In English and Spanish.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Analysis & Clarity -->
+      <section class="wrap section" id="analysis">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="an.eyebrow">FOMO check</span>
+          <h2 data-i18n="an.title">You know the one. Third green candle, full size.</h2>
+          <p data-i18n="an.sub">Switch between a clean entry and a chased one, and see what the journal would tell you. Made-up trades.</p>
+        </div>
+
+        <div class="an-split">
         <aside class="preview-window spotlight-card reveal" id="preview-panel" style="--delay: 90ms" data-i18n-aria="preview.aria" aria-label="Interactive TradingJournal preview">
           <div class="preview-titlebar">
             <div class="preview-tabs" role="tablist" data-i18n-aria="preview.tablist" aria-label="Preview view">
@@ -171,8 +390,8 @@
                 <svg class="preview-chart" id="pv-svg" viewBox="0 0 380 96" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#8b78f0" stop-opacity="0.34" />
-                      <stop offset="100%" stop-color="#8b78f0" stop-opacity="0" />
+                      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
                     </linearGradient>
                   </defs>
                   <line id="pv-level" x1="0" y1="54" x2="380" y2="54" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 4" />
@@ -187,7 +406,7 @@
                 <ul class="preview-checks" id="pv-checks">
                   <li><span class="dot-ind pos"></span><span>Closed 15m candle confirmed above prior day high</span></li>
                   <li><span class="dot-ind pos"></span><span>Bollinger Bands expanding (+34% above 20-bar low)</span></li>
-                  <li><span class="dot-ind pos"></span><span>Captured 82% of the post-entry extension</span></li>
+                  <li><span class="dot-ind pos"></span><span>Took 82% of the move after entry</span></li>
                 </ul>
 
                 <div class="sample-switch">
@@ -203,7 +422,7 @@
               <div class="fomo-head">
                 <div>
                   <div class="k-lbl" data-i18n="fomo.kicker">Behavioral Check</div>
-                  <strong id="fomo-title">Disciplined Pullback Entry</strong>
+                  <strong id="fomo-title">Waited for the pullback</strong>
                 </div>
                 <div class="sample-switch">
                   <button type="button" class="chip-btn is-active" data-fomo-mode="calm" data-i18n="fomo.btn.calm">Disciplined</button>
@@ -221,7 +440,7 @@
                   <div class="fomo-fill" id="fomo-bar" style="width: 14%"></div>
                 </div>
                 <p class="fomo-note" id="fomo-note">
-                  Entered within 0.4 ATR of the 5m 20 EMA after a 2-bar rest, risking normal size.
+                  Let the first push go, bought calls when price came back to the 20 EMA, usual number of contracts.
                 </p>
               </div>
 
@@ -270,265 +489,17 @@
             </div>
           </div>
         </aside>
-      </section>
-
-      <!-- Interactive 4-Step Workflow -->
-      <section class="wrap section" id="workflow">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="wf.eyebrow">How it flows</span>
-          <h2 data-i18n="wf.title">From raw fills to clear analysis in seconds</h2>
-          <p data-i18n="wf.sub">Click through each stage to see how TradingJournal processes every session automatically.</p>
-        </div>
-
-        <div class="workflow-shell card spotlight-card reveal">
-          <div class="workflow-steps" role="tablist" data-i18n-aria="wf.tablist" aria-label="Journal workflow steps">
-            <button type="button" class="wf-step is-active" role="tab" aria-selected="true" data-wf="import">
-              <span class="wf-num mono">01</span>
-              <div>
-                <strong data-i18n="wf.s1.title">Sync or Drop Fills</strong>
-                <span data-i18n="wf.s1.sub">Schwab API &amp; CSVs</span>
-              </div>
-            </button>
-            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="chart">
-              <span class="wf-num mono">02</span>
-              <div>
-                <strong data-i18n="wf.s2.title">Reconstruct Entry Context</strong>
-                <span data-i18n="wf.s2.sub">Closed-candle truth</span>
-              </div>
-            </button>
-            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="grade">
-              <span class="wf-num mono">03</span>
-              <div>
-                <strong data-i18n="wf.s3.title">Score FOMO &amp; Grade</strong>
-                <span data-i18n="wf.s3.sub">Your rules, zero guesswork</span>
-              </div>
-            </button>
-            <button type="button" class="wf-step" role="tab" aria-selected="false" data-wf="coach">
-              <span class="wf-num mono">04</span>
-              <div>
-                <strong data-i18n="wf.s4.title">Spot What’s Working</strong>
-                <span data-i18n="wf.s4.sub">Supportive weekly review</span>
-              </div>
-            </button>
-          </div>
-
-          <div class="workflow-detail" id="wf-detail">
-            <div class="wf-copy">
-              <span class="badge purple" id="wf-pill">Automatic Import</span>
-              <h3 id="wf-heading">Pull fills straight from Schwab or drop statement exports</h3>
-              <p id="wf-body">
-                Multi-leg spreads, rolled contracts, and partial scale-outs are matched into clean round-trip trades
-                automatically — along with live account balance tracking.
-              </p>
-              <ul class="wf-list" id="wf-bullets">
-                <li>Supports Schwab Developer sync, Transactions CSV, and thinkorswim statements</li>
-                <li>Splits verticals, condors, and multi-leg fills cleanly into individual legs</li>
-                <li>Preserves every historical trade even when you import fresh weeks</li>
-              </ul>
-            </div>
-            <div class="wf-card-visual" aria-hidden="true" id="wf-visual">
-              <div class="wf-stat-box">
-                <span class="k-lbl" data-i18n="wf.stat.lbl">Imported &amp; Matched</span>
-                <div class="wf-big pos mono" id="wf-big-stat">100%</div>
-                <p id="wf-sub-stat">Round-trips rebuilt with entry, exits, fees, and hold duration</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Features Grid -->
-      <!-- Real screenshots of the app, made with the built-in sample data -->
-      <section class="wrap section" id="screens">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="shots.eyebrow">See it in action</span>
-          <h2 data-i18n="shots.title">The real app, with sample data</h2>
-          <p data-i18n="shots.sub">Close-ups of the real app, made with made-up sample data. Click one to enlarge it.</p>
-        </div>
-        <div class="shots-grid">
-          <figure class="shot reveal" style="--delay: 0ms">
-            <button type="button" class="shot-open" data-shot="dashboard" aria-haspopup="dialog">
-              <img src="./screens/dashboard.webp" width="858" height="535" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard.alt" alt="Dashboard tiles showing account balance, net P&L, win rate, average grade and FOMO entries." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.dashboard.t">Your numbers</strong>
-              <span data-i18n="shot.dashboard.c">P&L, win rate and grades at a glance.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot reveal" style="--delay: 40ms">
-            <button type="button" class="shot-open" data-shot="trade-analysis" aria-haspopup="dialog">
-              <img src="./screens/trade-analysis.webp" width="1345" height="840" loading="lazy" decoding="async" data-i18n-alt="shot.trade-analysis.alt" alt="A candlestick chart with entry and exit markers and a verdict reading no lateralization, bands open, at lower band and no FOMO." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.trade-analysis.t">Every trade, graded</strong>
-              <span data-i18n="shot.trade-analysis.c">Entry, exit and a FOMO check on the chart.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot reveal" style="--delay: 80ms">
-            <button type="button" class="shot-open" data-shot="calendar" aria-haspopup="dialog">
-              <img src="./screens/calendar.webp" width="1117" height="699" loading="lazy" decoding="async" data-i18n-alt="shot.calendar.alt" alt="A calendar where each trading day is shaded green or red with its profit or loss." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.calendar.t">Calendar</strong>
-              <span data-i18n="shot.calendar.c">Every day shaded green or red.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot reveal" style="--delay: 120ms">
-            <button type="button" class="shot-open" data-shot="analysis" aria-haspopup="dialog">
-              <img src="./screens/analysis.webp" width="1200" height="750" loading="lazy" decoding="async" data-i18n-alt="shot.analysis.alt" alt="A short weekly summary with realized profit, win rate and rule score compared with the period before." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.analysis.t">Weekly review</strong>
-              <span data-i18n="shot.analysis.c">What is working and what to fix.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot reveal" style="--delay: 160ms">
-            <button type="button" class="shot-open" data-shot="before-after" aria-haspopup="dialog">
-              <img src="./screens/before-after.webp" width="1300" height="811" loading="lazy" decoding="async" data-i18n-alt="shot.before-after.alt" alt="Profit and loss before and after the journal start date, with a chart and the first rows of a metrics table." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.before-after.t">Before vs. after</strong>
-              <span data-i18n="shot.before-after.c">See whether the journal is helping.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot reveal" style="--delay: 200ms">
-            <button type="button" class="shot-open" data-shot="dashboard-light" aria-haspopup="dialog">
-              <img src="./screens/dashboard-light.webp" width="858" height="535" loading="lazy" decoding="async" data-i18n-alt="shot.dashboard-light.alt" alt="The dashboard tiles in the light theme." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.dashboard-light.t">Light or dark</strong>
-              <span data-i18n="shot.dashboard-light.c">Follows Windows, or choose.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="phone-row" role="group" data-i18n-aria="shots.phones" aria-label="The iPhone app">
-          <figure class="shot shot-phone reveal">
-            <button type="button" class="shot-open" data-shot="phone-dashboard" aria-haspopup="dialog">
-              <img src="./screens/phone-dashboard.webp" width="780" height="850" loading="lazy" decoding="async" data-i18n-alt="shot.phone-dashboard.alt" alt="Dashboard tiles on an iPhone-sized screen." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.phone-dashboard.t">On your iPhone</strong>
-              <span data-i18n="shot.phone-dashboard.c">Synced from your PC over home Wi-Fi.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot shot-phone reveal">
-            <button type="button" class="shot-open" data-shot="phone-trade" aria-haspopup="dialog">
-              <img src="./screens/phone-trade.webp" width="780" height="850" loading="lazy" decoding="async" data-i18n-alt="shot.phone-trade.alt" alt="A trade on an iPhone-sized screen with its grade and details." />
-              <span class="shot-zoom" aria-hidden="true">⤢</span>
-            </button>
-            <figcaption>
-              <strong data-i18n="shot.phone-trade.t">Trades, anywhere</strong>
-              <span data-i18n="shot.phone-trade.c">Grade and details, even offline.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <dialog id="shot-dialog" class="shot-dialog" aria-labelledby="shot-title">
-        <div class="shot-dialog-bar">
-          <p id="shot-title"></p>
-          <button type="button" class="shot-close" id="shot-close" data-i18n="shots.close">Close</button>
-        </div>
-        <img id="shot-big" alt="" />
-      </dialog>
-
-      <section class="wrap section" id="features">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="feat.eyebrow">Capabilities</span>
-          <h2 data-i18n="feat.title">Designed for disciplined stock &amp; options traders</h2>
-          <p data-i18n="feat.sub">Fast desktop craft, thoughtful feedback, and zero monthly fees or cloud lock-in.</p>
-        </div>
-
-        <div class="grid-3">
+        <div class="an-cards">
           <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
-            <div class="feat-ico" aria-hidden="true">⚡</div>
-            <h3 data-i18n="feat.1.title">Schwab Sync &amp; CSV Imports</h3>
-            <p data-i18n="feat.1.body">
-              Sync fills and live balance automatically with your read-only Schwab app, or drop brokerage CSVs and
-              account statements with multi-leg splitting built in.
-            </p>
-          </article>
-
-          <article class="card feat-card spotlight-card reveal" style="--delay: 60ms">
-            <div class="feat-ico" aria-hidden="true">📊</div>
-            <h3 data-i18n="feat.2.title">2m to Weekly Chart Review</h3>
-            <p data-i18n="feat.2.body">
-              Inspect entries and exits across eight timeframes with Bollinger Bands, VWAP, key support/resistance
-              levels, and candlestick patterns evaluated strictly at entry time.
-            </p>
-          </article>
-
-          <article class="card feat-card spotlight-card reveal" style="--delay: 120ms">
-            <div class="feat-ico" aria-hidden="true">🎯</div>
-            <h3 data-i18n="feat.3.title">Nuanced Rule Grading (A+ to F)</h3>
-            <p data-i18n="feat.3.body">
-              Fair grading with partial credit for near misses — blending automated technical, risk, and FOMO criteria
-              with your own personal rule checklist.
-            </p>
-          </article>
-
-          <article class="card feat-card spotlight-card reveal" style="--delay: 40ms">
-            <div class="feat-ico" aria-hidden="true">📘</div>
-            <h3 data-i18n="feat.4.title">Playbook &amp; Weekly Analysis</h3>
-            <p data-i18n="feat.4.body">
-              Track Breakout, Pullback, Reversal, Gap &amp; Go, Earnings, Range, Trend Follow, and Wheel setups while
-              highlighting your best trades and streaks.
-            </p>
-          </article>
-
-          <article class="card feat-card spotlight-card reveal" style="--delay: 100ms">
-            <div class="feat-ico" aria-hidden="true">📱</div>
-            <h3 data-i18n="feat.5.title">iPhone Companion via Wi-Fi</h3>
-            <p data-i18n="feat.5.body">
-              Add TradingJournal to your iPhone Home Screen to review charts and journal notes anywhere — syncing
-              privately over your home Wi-Fi with zero cloud middleman.
-            </p>
-          </article>
-
-          <article class="card feat-card spotlight-card reveal" style="--delay: 160ms">
-            <div class="feat-ico" aria-hidden="true">🌐</div>
-            <h3 data-i18n="feat.6.title">English &amp; Español</h3>
-            <p data-i18n="feat.6.body">
-              Switch cleanly between English and natural modern Spanish whenever you like while keeping tickers,
-              Eastern market hours, and personal notes untouched.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Analysis & Clarity -->
-      <section class="wrap section" id="analysis">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="an.eyebrow">Analysis &amp; Clarity</span>
-          <h2 data-i18n="an.title">Never confuse a lucky win with a repeatable process</h2>
-          <p data-i18n="an.sub">
-            Clear post-trade diagnostics and encouraging trend analysis show what to lean into and what to polish next.
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
-            <h3 data-i18n="an.1.title">FOMO &amp; Chasing Diagnostics</h3>
-            <p data-i18n="an.1.body">
-              Detects entries stretched far past moving averages, late into the daily range, on climax volume spikes,
-              straight into major resistance, or sized up right after a loss. Every threshold is yours to customize.
-            </p>
+            <h3 data-i18n="an.1.title">It catches the chase</h3>
+            <p data-i18n="an.1.body">Buying far from the average, at the top of the day’s range, into resistance, or with more contracts right after a loss. You choose how strict it is.</p>
           </article>
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 80ms">
-            <h3 data-i18n="an.2.title">Trade Timeline &amp; Exit Capture</h3>
-            <p data-i18n="an.2.body">
-              Follow a clear play-by-play of how the trade unfolded: peak favorable gain, worst drawdown, levels
-              reclaimed or rejected while holding, and how efficiently you captured the move.
-            </p>
+            <h3 data-i18n="an.2.title">A second try is not revenge</h3>
+            <p data-i18n="an.2.body">Stopped out and back in on the same option? If your setup had confirmed again before you clicked, it counts as a retry, not tilt. If it had not, you will see that too.</p>
           </article>
+        </div>
         </div>
       </section>
 
@@ -536,25 +507,19 @@
       <section class="wrap section" id="security">
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="sec.eyebrow">Privacy First</span>
-          <h2 data-i18n="sec.title">Encrypted on your drive. Invisible to everyone else.</h2>
-          <p data-i18n="sec.sub">Built from scratch so your trading history stays strictly yours.</p>
+          <h2 data-i18n="sec.title">Nobody else needs to see your account</h2>
+          <p data-i18n="sec.sub">Not us, not a cloud, not your broker’s marketing team.</p>
         </div>
 
         <div class="grid-2">
           <article class="card feat-card spotlight-card reveal" style="--delay: 0ms">
-            <h3 data-i18n="sec.1.title">PIN-Locked Encrypted Vault</h3>
-            <p data-i18n="sec.1.body">
-              All trades, notes, cached price data, and credentials are locked behind strong encryption derived from
-              your PIN and protected with automatic inactivity lock.
-            </p>
+            <h3 data-i18n="sec.1.title">Locked behind your PIN</h3>
+            <p data-i18n="sec.1.body">Trades, notes and broker keys are encrypted on your PC and lock by themselves when you step away.</p>
           </article>
 
           <article class="card feat-card spotlight-card reveal" style="--delay: 80ms">
-            <h3 data-i18n="sec.2.title">Zero Telemetry or Accounts</h3>
-            <p data-i18n="sec.2.body">
-              No sign-ups, no tracking pixels, and no third-party analytics. Export encrypted portable backups anytime
-              and restore cleanly on a new machine.
-            </p>
+            <h3 data-i18n="sec.2.title">No sign-up, no tracking</h3>
+            <p data-i18n="sec.2.body">There is no account to make and nothing reports back. Keep your own encrypted backups and move them to a new PC whenever you like.</p>
           </article>
         </div>
       </section>
@@ -564,10 +529,8 @@
         <div class="card download-box spotlight-card reveal">
           <div class="dl-left">
             <span class="eyebrow" data-i18n="dl.eyebrow">Windows Desktop App</span>
-            <h2 data-i18n="dl.title">Ready to journal with clarity?</h2>
-            <p class="muted dl-lead" data-i18n="dl.lead">
-              Free per-user installation with automatic updates and full data preservation whenever new improvements ship.
-            </p>
+            <h2 data-i18n="dl.title">Do the review before the next open</h2>
+            <p class="muted dl-lead" data-i18n="dl.lead">Install it, drop in last month’s file and look at your five biggest losers. Updates arrive by themselves and your journal stays put.</p>
 
             <div class="mobile-get" data-mobile-only>
               <p class="muted dl-lead" data-i18n="mget.lead">
@@ -665,10 +628,11 @@
       <div class="wrap footer-inner">
         <span class="footer-brand">
           <img src="./icon.png" alt="" aria-hidden="true" />
-          <span data-i18n="footer.brand">TradingJournal · Local-first options &amp; stock journal</span>
+          <span data-i18n="footer.brand">TradingJournal · The private journal for options traders</span>
         </span>
         <div class="footer-links">
           <a href="#workflow" data-i18n="nav.workflow">Workflow</a>
+          <a href="#iphone" data-i18n="nav.iphone">iPhone</a>
           <a href="#features" data-i18n="nav.features">Features</a>
           <a href="#analysis" data-i18n="nav.analysis">Analysis</a>
           <a href="#security" data-i18n="nav.privacy">Privacy</a>
